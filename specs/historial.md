@@ -135,3 +135,4 @@ Todo lo que el usuario ha pedido, en orden, y lo que se decidió. Las specs refl
 | 118 | Meter 2 canciones de Pixabay (Pop Punk Rock, Grunge Punk) y bajar la música durante la carrera | AUD-16 ✅ |
 | 119 | Pack «Calle»: desbloqueo con la Copa Plata y Brisa de regalo, precios, Copa Calle, cuenta propia, coches más grandes, sonido de gasolina, previews nuevas; arreglar el tirón al elegir la Brisa | PAK-01..03, COC-35, AUD-17 ✅ |
 | 119 | Bajar más la música en carrera | AUD-16 ✅ |
+| 120 | Revisar el agarre de todos los coches de Carrera con referencia 1,55/1,75 (Cierzo al tope), cada uno con su carácter; la IA igual que el jugador en Difícil y menos en los otros niveles | FIS-50 ✅ |

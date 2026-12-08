@@ -9,8 +9,8 @@ export const TUNING_DEFS = [
   { key: 'steerSpeed',  label: 'Rapidez de giro',       min: 1,   max: 15,  step: 0.5,  def: 6 },
   { key: 'steerFalloff',label: 'Menos giro a alta vel.',min: 0,   max: 0.1, step: 0.005,def: 0.022 },
   { key: 'steerLow',    label: 'Giro extra en parado',  min: 0,   max: 1.5, step: 0.05, def: 0.6 },
-  { key: 'gripFront',   label: 'Agarre delantero',      min: 0.5, max: 8,   step: 0.1,  def: 1.2 },
-  { key: 'gripRear',    label: 'Agarre trasero',        min: 0.5, max: 8,   step: 0.1,  def: 1.2 },
+  { key: 'gripFront',   label: 'Agarre delantero',      min: 0.5, max: 8,   step: 0.1,  def: 1.55 }, // FIS-50
+  { key: 'gripRear',    label: 'Agarre trasero',        min: 0.5, max: 8,   step: 0.1,  def: 1.75 }, // FIS-50
   { key: 'sideFront',   label: 'Rigidez lateral del.',  min: 0.2, max: 2,   step: 0.05, def: 0.9 },
   { key: 'sideRear',    label: 'Rigidez lateral tras.', min: 0.2, max: 2,   step: 0.05, def: 0.9 },
   { key: 'tirePeak',    label: 'Neumático: ángulo de máximo agarre (°)', min: 2, max: 20, step: 0.5, def: 5.5 },
@@ -34,7 +34,7 @@ for (const d of TUNING_DEFS) tuning[d.key] = d.def;
 
 // FIS-47: el agarre de los coches de circuito se puede cambiar desde la pausa y se guarda
 export const GRIP_KEYS = ['gripFront', 'gripRear', 'sideFront', 'sideRear', 'tirePeak', 'tireDrop', 'tireFall'];
-const GRIP_SAVE = 'reback.grip.v1';
+const GRIP_SAVE = 'reback.grip.v2';
 try {
   const g = JSON.parse(localStorage.getItem(GRIP_SAVE) || '{}');
   for (const k of GRIP_KEYS) if (Number.isFinite(g[k])) tuning[k] = g[k];

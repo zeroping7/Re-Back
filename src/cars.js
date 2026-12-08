@@ -5,7 +5,7 @@ export const CARS = [
     clase: 'Aficionado', motor: 'Eléctrico', sound: ['e2', 1.12], mass: 7,
     wheelR: 0.28, wheelX: 0.58, wheelZf: 0.72, wheelZr: -0.7,
     mods: { engine: 1.22, maxSpeed: 0.94, grip: 0.97, steer: 1.12, susp: 1 },
-    feel: { gf: 0.98, gr: 0.95, steerRate: 1.1, wt: 1.0, po: 0.7, air: 1.3, wheelie: 0.25, roll: 0.85, pitch: 1.1 }, // buggy saltarín, nervioso en asfalto // COC-29
+    feel: { gf: 0.98, gr: 0.92, steerRate: 1.1, wt: 1.0, po: 0.7, air: 1.3, wheelie: 0.25, roll: 0.85, pitch: 1.1 }, // buggy saltarín, nervioso en asfalto // COC-29
     stats: { vel: 2, acel: 5, manejo: 4 },
   },
   {
@@ -46,7 +46,7 @@ export const CARS = [
     clase: 'Novato', motor: 'Eléctrico', sound: ['e3', 0.95], mass: 10,
     wheelR: 0.26, wheelX: 0.6, wheelZf: 0.7, wheelZr: -0.72,
     mods: { engine: 0.95, maxSpeed: 0.92, grip: 1.0, steer: 0.92, susp: 0.85 },
-    feel: { gf: 0.93, gr: 1.08, steerRate: 0.9, wt: 0.7, po: 0.3, air: 0.85 }, // noble: subvira y lo perdona todo // COC-29
+    feel: { gf: 0.93, gr: 1.03, steerRate: 0.9, wt: 0.7, po: 0.3, air: 0.85 }, // noble: subvira y lo perdona todo // COC-29
     stats: { vel: 2, acel: 2, manejo: 2 },
   },
   {
@@ -54,7 +54,7 @@ export const CARS = [
     clase: 'Novato', motor: 'Eléctrico', sound: ['e3', 1.20], mass: 6.5,
     wheelR: 0.21, wheelX: 0.52, wheelZf: 0.56, wheelZr: -0.56,
     mods: { engine: 1.32, maxSpeed: 0.88, grip: 1.0, steer: 1.1, susp: 1 },
-    feel: { gf: 1.04, gr: 1.0, steerRate: 1.25, wt: 1.0, po: 0.5, pitch: 1.2 }, // gira cerrado, nerviosa a tope // COC-29
+    feel: { gf: 1.04, gr: 0.97, steerRate: 1.25, wt: 1.0, po: 0.5, pitch: 1.2 }, // gira cerrado, nerviosa a tope // COC-29
     stats: { vel: 1, acel: 4, manejo: 4 },
   },
   // COC-04: coches nuevos
@@ -63,7 +63,7 @@ export const CARS = [
     clase: 'Avanzado', motor: 'Eléctrico', sound: ['e4', 0.80], mass: 12.5, rearBias: 50,
     wheelR: 0.45, wheelX: 0.66, wheelZf: 0.76, wheelZr: -0.76,
     mods: { engine: 1.04, maxSpeed: 0.96, grip: 1.08, steer: 0.9, susp: 0.72 },
-    feel: { gf: 0.95, gr: 1.04, steerRate: 0.75, wt: 0.8, po: 0.4, roll: 0.75, air: 0.7 }, // pesada: cambia de dirección despacio // COC-29
+    feel: { gf: 0.95, gr: 1.0, steerRate: 0.75, wt: 0.8, po: 0.4, roll: 0.75, air: 0.7 }, // pesada: cambia de dirección despacio // COC-29
     stats: { vel: 2, acel: 3, manejo: 3 },
   },
   // COC-05: coche secreto, se regala al conseguir todas las estrellas ocultas
@@ -72,7 +72,7 @@ export const CARS = [
     clase: 'Pro', motor: 'Nitro', sound: ['n4', 1.14], mass: 7.5, rearBias: 85,
     wheelR: 0.26, wheelX: 0.6, wheelZf: 0.76, wheelZr: -0.72,
     mods: { engine: 1.18, maxSpeed: 1.18, grip: 1.15, steer: 1.08, susp: 1.2 },
-    feel: { gf: 1.02, gr: 0.98, steerRate: 1.2, wt: 1.1, po: 0.6, aero: 1.6 }, // muy rápida, trasera viva // COC-29
+    feel: { gf: 1.02, gr: 0.95, steerRate: 1.2, wt: 1.1, po: 0.6, aero: 1.6 }, // muy rápida, trasera viva // COC-29
     stats: { vel: 5, acel: 5, manejo: 5 },
   },
   // DCO-02: coches de Drift: turismos RC 1:10 de tracción trasera, kit ancho, caída negativa y ruedas duras
@@ -124,7 +124,7 @@ export const CARS = [
     clase: 'Calle', motor: 'Gasolina', sound: ['g1', 1.2], mass: 8.5, rearBias: 100,
     wheelR: 0.214, wheelX: 0.487, wheelZf: 0.78, wheelZr: -0.78,
     mods: { engine: 1.12, maxSpeed: 1.05, grip: 1.04, steer: 1.0, susp: 1.2 },
-    feel: { gf: 1.0, gr: 0.97, steerRate: 1.05, wt: 1.1, po: 0.7, pitch: 0.8 }, // tracción trasera viva pero noble
+    feel: { gf: 1.0, gr: 0.94, steerRate: 1.05, wt: 1.1, po: 0.7, pitch: 0.8 }, // tracción trasera viva pero noble
     stats: { vel: 4, acel: 3, manejo: 4 },
   },
   {
@@ -133,7 +133,7 @@ export const CARS = [
     clase: 'Calle', motor: 'Gasolina', sound: ['g1', 1.05], mass: 8.2, rearBias: 0,
     wheelR: 0.22, wheelX: 0.513, wheelZf: 0.825, wheelZr: -0.832,
     mods: { engine: 1.1, maxSpeed: 1.0, grip: 1.07, steer: 1.08, susp: 1.15 },
-    feel: { gf: 1.04, gr: 1.03, steerRate: 1.12, lowSteer: 1.08, wt: 1.15, po: 0.35, pitch: 0.9 }, // tracción delantera: entra rápido y suelta la trasera al levantar
+    feel: { gf: 1.04, gr: 1.0, steerRate: 1.12, lowSteer: 1.08, wt: 1.15, po: 0.35, pitch: 0.9 }, // tracción delantera: entra rápido y suelta la trasera al levantar
     stats: { vel: 3, acel: 4, manejo: 5 },
   },
   {
@@ -226,6 +226,9 @@ export const UPGRADES = [
 export const upgradesFor = (def) => UPGRADES.filter((u) => u.id !== 'susp' || (def.disc || ['race']).some((d) => d !== 'obst'));
 export const SUSP_REST_PER_LVL = 0.08, SUSP_STIFF_PER_LVL = 0.12, SUSP_DAMP_PER_LVL = 0.06;
 export const MAX_LEVEL = 3;
+
+// FIS-50: rivales de Carrera con neumáticos mejorados según la dificultad (Difícil y Experto = todo al tope, como el jugador)
+export const aiTireLevel = (diff) => (diff >= 1 ? 3 : diff >= 0.9 ? 2 : 1);
 
 export function carTuning(base, def, skill = 1, up = {}) {
   const m = def.mods, L = (k) => up[k] || 0;

@@ -4,7 +4,7 @@ import { rumble } from './gamepad.js';
 import RAPIER from '@dimforge/rapier3d-compat';
 import { createBuilder, clearMatCache, mergeStatic, scaleTrack, CAMERA_RAY_GROUPS, WHEEL_RAY_GROUPS } from './tracks/common.js';
 import { Car } from './car.js';
-import { CARS, carById, carTuning, rivalPool } from './cars.js';
+import { CARS, carById, carTuning, rivalPool, aiTireLevel } from './cars.js';
 import { AIDriver } from './ai.js';
 import { Items, haloTexture } from './items.js';
 import { Particles, SkidMarks, Ripples } from './effects.js';
@@ -87,7 +87,7 @@ export class Race {
       const isPlayer = i === total - 1; // el jugador sale el último
       const def = isPlayer ? carDef : rivalDefs[i % rivalDefs.length];
       const skill = isPlayer ? 1 : difficulty * (0.95 + 0.05 * (i / Math.max(1, total - 1)));
-      const tuning = discTuning(isPlayer ? carTuning(baseTuning, def, 1, carUpgrades) : carTuning(baseTuningDefaults(baseTuning), def, skill), disc);
+      const tuning = discTuning(isPlayer ? carTuning(baseTuning, def, 1, carUpgrades) : carTuning(baseTuningDefaults(baseTuning), def, skill, disc === 'race' ? { ruedas: aiTireLevel(difficulty) } : {}), disc);
       const rim = isPlayer ? carRim(def) : undefined;
       const color = isPlayer ? carColor(def) : RIVAL_COLORS[i % RIVAL_COLORS.length];
       const car = new Car(scene, this.world, RAPIER, def, tuning, { color, rim, index: i, name: isPlayer ? 'Tú' : RIVAL_NAMES[i % RIVAL_NAMES.length] });
