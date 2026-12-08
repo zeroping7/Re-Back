@@ -145,6 +145,15 @@ export const CARS = [
     feel: { gf: 0.98, gr: 1.0, steerRate: 0.95, wt: 1.0, po: 0.6, pitch: 0.75, aero: 1.1 }, // gran turismo: estable a alta velocidad, trasera que se deja llevar con gas
     stats: { vel: 5, acel: 3, manejo: 3 },
   },
+  {
+    id: 'brisa', pending: true, pack: 'calle', real: 'brisa', realScale: 0.6, realHub: -0.236, disc: ['race'], price: 0,
+    name: 'Brisa', desc: 'Compacto de tres puertas, redondo y fácil', color: '#2a6fb0', pattern: 'street', number: '',
+    clase: 'Calle', motor: 'Nitro', sound: ['n1', 1.0], mass: 8.0, rearBias: 0,
+    wheelR: 0.189, wheelX: 0.465, wheelZf: 0.786, wheelZr: -0.786,
+    mods: { engine: 1.04, maxSpeed: 0.98, grip: 1.06, steer: 1.05, susp: 1.1 },
+    feel: { gf: 1.03, gr: 1.05, steerRate: 1.06, lowSteer: 1.05, wt: 1.05, po: 0.25, pitch: 0.95 }, // tracción delantera tranquila: noble y fácil de llevar
+    stats: { vel: 3, acel: 3, manejo: 4 },
+  },
   // DCO-03: coches de Obstáculos (camiones lentos, ruedas grandes, mucha suspensión y agarre)
   {
     id: 'cabra', disc: ['obst'], starter: true, price: 1500, name: 'Cabra', desc: 'Tu primer trepador: sube por donde sea', color: '#c9a45c', style: 'jeep', number: '14', pattern: 'stripes', rimColor: '#3e2723',
