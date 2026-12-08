@@ -17,7 +17,7 @@ const practice = !!process.env.STAR;
 let starAt = null;
 const battle = trackId === 'arena';
 const { ARENA } = await import('../src/battle.js');
-const race = new Race({ renderer: null, envMap: null, sfx, controls, hud, battle, trackDef: battle ? ARENA : trackById(trackId), carDef: carById(carId), laps, rivals, difficulty: +(process.env.DIFF || 0.94), baseTuning: tuning, onFinish: (r) => { done = r; },
+const race = new Race({ renderer: null, envMap: null, sfx, controls, hud, battle, trackDef: battle ? ARENA : trackById(trackId), carDef: carById(carId), rivalPack: process.env.PACK || null, laps, rivals, difficulty: +(process.env.DIFF || 0.94), baseTuning: tuning, onFinish: (r) => { done = r; },
   practice, star: practice ? { taken: false } : null, onStar: () => { starAt = race.time; return 500; } });
 race.items.warm(true); race.items.warm(false); race.autoPlayer = true;
 // el jugador usa objetos automáticamente

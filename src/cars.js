@@ -116,49 +116,49 @@ export const CARS = [
     stats: { vel: 5, acel: 5, manejo: 5 },
     dk: { p: 1.10, s: 1.12 }, // DRI-17: potencia y giro en Drift (1 = el de siempre)
   },
-  // COC-30: pack «Calle» (coches realistas, diseño propio). Precio y desbloqueo pendientes de decidir:
-  // `pending` lo oculta del juego normal; con el enlace de pruebas (dinero infinito) aparece y es tuyo.
+  // COC-30: pack «Calle» (coches realistas, diseño propio). PAK-01: se abre con la Copa Plata y regala la Brisa;
+  // el resto se compra (el Cierzo pide además la Copa Oro). Corren su propia copa (Copa Calle) contra coches del pack.
   {
-    id: 'viento', pending: true, pack: 'calle', real: 'viento', realScale: 0.6, realHub: -0.236, disc: ['race'], price: 0,
+    id: 'viento', pack: 'calle', real: 'viento', realScale: 0.65, realHub: -0.236, disc: ['race'], price: 7500,
     name: 'Viento', desc: 'Descapotable deportivo de dos plazas', color: '#b5121b', pattern: 'street', number: '',
-    clase: 'Calle', motor: 'Nitro', sound: ['n2', 1.06], mass: 8.5, rearBias: 100,
-    wheelR: 0.198, wheelX: 0.45, wheelZf: 0.72, wheelZr: -0.72,
+    clase: 'Calle', motor: 'Gasolina', sound: ['g1', 1.2], mass: 8.5, rearBias: 100,
+    wheelR: 0.214, wheelX: 0.487, wheelZf: 0.78, wheelZr: -0.78,
     mods: { engine: 1.12, maxSpeed: 1.05, grip: 1.04, steer: 1.0, susp: 1.2 },
     feel: { gf: 1.0, gr: 0.97, steerRate: 1.05, wt: 1.1, po: 0.7, pitch: 0.8 }, // tracción trasera viva pero noble
     stats: { vel: 4, acel: 3, manejo: 4 },
   },
   {
-    id: 'brio', pending: true, pack: 'calle', real: 'brio', realScale: 0.6, realHub: -0.236, disc: ['race'], price: 0,
+    id: 'brio', pack: 'calle', real: 'brio', realScale: 0.65, realHub: -0.236, disc: ['race'], price: 5500,
     name: 'Brío', desc: 'Hot hatch de tres puertas, ágil y nervioso', color: '#1d4fb8', pattern: 'street', number: '',
-    clase: 'Calle', motor: 'Nitro', sound: ['n2', 1.14], mass: 8.2, rearBias: 0,
-    wheelR: 0.203, wheelX: 0.474, wheelZf: 0.762, wheelZr: -0.768,
+    clase: 'Calle', motor: 'Gasolina', sound: ['g1', 1.05], mass: 8.2, rearBias: 0,
+    wheelR: 0.22, wheelX: 0.513, wheelZf: 0.825, wheelZr: -0.832,
     mods: { engine: 1.1, maxSpeed: 1.0, grip: 1.07, steer: 1.08, susp: 1.15 },
     feel: { gf: 1.04, gr: 1.03, steerRate: 1.12, lowSteer: 1.08, wt: 1.15, po: 0.35, pitch: 0.9 }, // tracción delantera: entra rápido y suelta la trasera al levantar
     stats: { vel: 3, acel: 4, manejo: 5 },
   },
   {
-    id: 'cierzo', pending: true, pack: 'calle', real: 'cierzo', realScale: 0.6, realHub: -0.236, disc: ['race'], price: 0,
+    id: 'cierzo', pack: 'calle', real: 'cierzo', realScale: 0.65, realHub: -0.236, disc: ['race'], price: 11000, needs: 'oro',
     name: 'Cierzo', desc: 'Cupé GT 2+2 de motor delantero: rápido y aplomado', color: '#1d3557', pattern: 'street', number: '',
-    clase: 'Calle', motor: 'Nitro', sound: ['n3', 0.92], mass: 9.2, rearBias: 100,
-    wheelR: 0.207, wheelX: 0.494, wheelZf: 0.852, wheelZr: -0.768,
+    clase: 'Calle', motor: 'Gasolina', sound: ['g2', 0.95], mass: 9.2, rearBias: 100,
+    wheelR: 0.224, wheelX: 0.535, wheelZf: 0.923, wheelZr: -0.832,
     mods: { engine: 1.14, maxSpeed: 1.1, grip: 1.02, steer: 0.94, susp: 1.25 },
     feel: { gf: 0.98, gr: 1.0, steerRate: 0.95, wt: 1.0, po: 0.6, pitch: 0.75, aero: 1.1 }, // gran turismo: estable a alta velocidad, trasera que se deja llevar con gas
     stats: { vel: 5, acel: 3, manejo: 3 },
   },
   {
-    id: 'brisa', pending: true, pack: 'calle', real: 'brisa', realScale: 0.6, realHub: -0.236, disc: ['race'], price: 0,
+    id: 'brisa', pack: 'calle', real: 'brisa', realScale: 0.65, realHub: -0.236, disc: ['race'], price: 5000, starter: true,
     name: 'Brisa', desc: 'Compacto de tres puertas, redondo y fácil', color: '#2a6fb0', pattern: 'street', number: '',
-    clase: 'Calle', motor: 'Nitro', sound: ['n1', 1.0], mass: 8.0, rearBias: 0,
-    wheelR: 0.189, wheelX: 0.465, wheelZf: 0.786, wheelZr: -0.786,
+    clase: 'Calle', motor: 'Gasolina', sound: ['g1', 0.92], mass: 8.0, rearBias: 0,
+    wheelR: 0.205, wheelX: 0.504, wheelZf: 0.851, wheelZr: -0.851,
     mods: { engine: 1.04, maxSpeed: 0.98, grip: 1.06, steer: 1.05, susp: 1.1 },
     feel: { gf: 1.03, gr: 1.05, steerRate: 1.06, lowSteer: 1.05, wt: 1.05, po: 0.25, pitch: 0.95 }, // tracción delantera tranquila: noble y fácil de llevar
     stats: { vel: 3, acel: 3, manejo: 4 },
   },
   {
-    id: 'siroco', pending: true, pack: 'calle', real: 'siroco', realScale: 0.6, realHub: -0.236, disc: ['race'], price: 0,
+    id: 'siroco', pack: 'calle', real: 'siroco', realScale: 0.65, realHub: -0.236, disc: ['race'], price: 9000,
     name: 'Siroco', desc: 'Berlina de rally 4x4: aletas anchas y alerón', color: '#c8102e', pattern: 'street', number: '',
-    clase: 'Calle', motor: 'Nitro', sound: ['n4', 0.9], mass: 9.0, rearBias: 55,
-    wheelR: 0.201, wheelX: 0.516, wheelZf: 0.792, wheelZr: -0.798,
+    clase: 'Calle', motor: 'Gasolina', sound: ['g1', 0.8], mass: 9.0, rearBias: 55,
+    wheelR: 0.218, wheelX: 0.559, wheelZf: 0.858, wheelZr: -0.864,
     mods: { engine: 1.12, maxSpeed: 1.03, grip: 1.06, steer: 1.04, susp: 0.95 },
     feel: { gf: 1.02, gr: 1.0, steerRate: 1.05, wt: 1.15, po: 0.55, air: 1.15, pitch: 0.9, dirt: true }, // 4x4: entra cruzado, tira al salir y no se descompone en tierra ni charcos
     stats: { vel: 4, acel: 4, manejo: 4 },
@@ -192,16 +192,20 @@ CARS.sort((a, b) => a.price - b.price);
 
 export const carById = (id) => CARS.find((c) => c.id === id) || CARS[0];
 
-// ECO-12: las clases altas piden copa además del precio (entre los 3 primeros)
+// PAK-01: packs de coches que se abren con una copa (entre los 3 primeros) y regalan un coche. `open` lo pone profile.js
+export const PACKS = { calle: { id: 'calle', name: 'pack «Calle»', icon: '🚦', needs: 'plata', gift: 'brisa', open: false } };
+export const packOpen = (def) => !def.pack || PACKS[def.pack].open;
+
+// ECO-12: las clases altas piden copa además del precio (entre los 3 primeros); `needs` en el coche manda
 export const CLASS_NEEDS = { 'Semi-pro': 'plata', Pro: 'oro' };
-export const carNeeds = (def) => (def.secret ? null : CLASS_NEEDS[def.clase] || null);
+export const carNeeds = (def) => (def.secret ? null : def.needs || CLASS_NEEDS[def.clase] || null);
 export const carUnlocked = (def, cups = {}) => { const n = carNeeds(def); return !n || (cups[n] ?? 99) <= 3; };
 
 // Clases (como en las ligas de coches RC) y rivales según la dificultad
 export const CLASSES = ['Novato', 'Aficionado', 'Avanzado', 'Semi-pro', 'Pro'];
 export function rivalPool(diff) {
   const lo = diff < 0.9 ? 0 : diff < 1 ? 1 : 2, hi = lo === 2 ? 4 : lo + 1;
-  return CARS.filter((c) => { if (!(c.disc || ['race']).includes('race')) return false; const k = CLASSES.indexOf(c.clase); return !c.secret && !c.pending && k >= lo && k <= hi; });
+  return CARS.filter((c) => { if (!(c.disc || ['race']).includes('race')) return false; const k = CLASSES.indexOf(c.clase); return !c.secret && !c.pack && k >= lo && k <= hi; });
 }
 // Texto de la tracción para la ficha
 export function tractionName(def, base = 90) {

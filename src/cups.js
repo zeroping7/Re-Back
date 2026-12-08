@@ -7,6 +7,8 @@ export const CUPS = [
   { id: 'platino', name: 'Copa Platino', icon: '💎', color: '#9fe7ff', diff: 1.06, diffName: 'Experto', laps: 3, rivals: 5, tracks: ['salon:rev', 'parque:mirror', 'museo:rev', 'muelle:mirror'], prize: 7000, needs: 'oro' },
   // DEC-03: copas de Drift y Obstáculos (salen solo en su disciplina)
   { id: 'derrape', disc: 'drift', name: 'Copa Derrape', icon: '💨', color: '#b44dff', diff: 0.94, diffName: 'Por puntos', laps: 2, rivals: 3, tracks: ['cocina', 'garaje', 'cocina:rev'], prize: 2500, needs: null },
+  // PAK-02: copa del pack «Calle»: solo con sus coches y contra ellos
+  { id: 'calle', pack: 'calle', name: 'Copa Calle', icon: '🚦', color: '#2a6fb0', diff: 0.94, diffName: 'Normal', laps: 3, rivals: 3, tracks: ['jardin', 'parque', 'super', 'salon:rev'], prize: 3000, needs: 'plata' },
   { id: 'trepa', disc: 'obst', name: 'Copa Obstáculos', icon: '🧗', color: '#19b89a', diff: 0.94, diffName: 'Normal', laps: 2, rivals: 3, tracks: ['senda', 'senda:rev'], prize: 2500, needs: null },
 ];
 export const cupsFor = (disc) => CUPS.filter((c) => (c.disc || 'race') === disc);

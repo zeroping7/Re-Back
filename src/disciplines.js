@@ -1,3 +1,4 @@
+import { packOpen } from './cars.js';
 // Disciplinas (specs/11-disciplinas.md): Carrera, Drift y Obstáculos.
 export const DISCS = [
   { id: 'race', name: 'Carrera', icon: '🏁', color: '#ff6a00', needs: null, desc: 'Llega el primero. Con armas.' },
@@ -10,8 +11,8 @@ export const discUnlocked = (id, cups = {}) => { const d = discById(id); return 
 
 // DCO-01: disciplinas en las que corre un coche
 export const carDiscs = (def) => def.disc || ['race'];
-// COC-30: los coches pendientes (pack «Calle» sin precio decidido) solo salen con el enlace de pruebas
-export const carAllowed = (def, disc) => (!def.pending || def.pendingOpen) && carDiscs(def).includes(disc);
+// PAK-01: los coches de un pack solo salen cuando el pack está abierto
+export const carAllowed = (def, disc) => packOpen(def) && carDiscs(def).includes(disc);
 
 // Modos de cada disciplina (DIS-01). go = modo interno de main.js
 export const MODES = {

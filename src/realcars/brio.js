@@ -2,6 +2,7 @@
 // Se construye a escala real (metros, +Z adelante, +Y arriba, +X izquierda, suelo en y = 0) y carModel.js lo escala al tamaño del juego.
 // Las ruedas las monta carModel.js (giran y dirigen); aquí solo la carrocería, el interior y las luces.
 import * as THREE from 'three';
+import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 import { toCreasedNormals, mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 // Hot hatch de 3 puertas de diseño propio (ejes: +Z adelante, +Y arriba, +X izquierda). Medidas en metros reales.
@@ -148,6 +149,7 @@ function build(exhausts) {
   const add = (geo, m, x = 0, y = 0, z = 0, sh = true) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = sh; o.receiveShadow = true; g.add(o); return o; };
   const body = add(bodyGeo(), paint);
   body.updateMatrixWorld();
+  body.geometry.computeBoundsTree = computeBoundsTree; body.geometry.computeBoundsTree(); body.raycast = acceleratedRaycast; // muchos rayos para las luces (sin esto Brío tardaba segundos)
   const ray = new THREE.Raycaster();
   const hit = (o, d) => { ray.set(o, d); const h = ray.intersectObject(body)[0]; return h ? { p: h.point, n: h.face.normal.clone() } : null; };
   const down = new THREE.Vector3(0, -1, 0), back = new THREE.Vector3(0, 0, -1), fwdV = new THREE.Vector3(0, 0, 1);

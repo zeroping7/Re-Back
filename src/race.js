@@ -21,7 +21,7 @@ const RIVAL_NAMES = ['Turbo', 'Pila', 'Zumbi', 'Trasto', 'Muelle', 'Chapa', 'Tue
 
 // Una carrera completa: escena, física, coches, IA, objetos, vueltas y cámara.
 export class Race {
-  constructor({ renderer, envMap, sfx, controls, hud, trackDef, carDef, carUpgrades = {}, laps = 3, rivals = 3, difficulty = 1, baseTuning, onFinish, practice = false, star = null, onStar = null, camMode = 'normal', battle = false }) {
+  constructor({ renderer, envMap, sfx, controls, hud, trackDef, carDef, carUpgrades = {}, laps = 3, rivals = 3, difficulty = 1, baseTuning, onFinish, practice = false, star = null, onStar = null, camMode = 'normal', battle = false, rivalPack = null }) {
     this.carUpgrades = carUpgrades;
     this.renderer = renderer; this.sfx = sfx; this.controls = controls; this.hud = hud;
     this.trackDef = trackDef; this.laps = laps; this.baseTuning = baseTuning; this.onFinish = onFinish;
@@ -81,8 +81,8 @@ export class Race {
     const total = practice ? 1 : rivals + 1;
     // rivales de la clase que toca según la dificultad (como las copas por categorías)
     const disc = this.disc;
-    const pool = (disc === 'race' ? rivalPool(difficulty) : CARS.filter((c) => carAllowed(c, disc) && !c.secret)).filter((c) => c.id !== carDef.id); // DCO-05
-    const rivalDefs = pool.length ? pool : CARS.filter((c) => c.id !== carDef.id && !c.pending);
+    const pool = (rivalPack ? CARS.filter((c) => c.pack === rivalPack) : disc === 'race' ? rivalPool(difficulty) : CARS.filter((c) => carAllowed(c, disc) && !c.secret && !c.pack)).filter((c) => c.id !== carDef.id); // DCO-05 · PAK-02: Copa Calle contra coches del pack
+    const rivalDefs = pool.length ? pool : CARS.filter((c) => c.id !== carDef.id && !c.pack);
     for (let i = 0; i < total; i++) {
       const isPlayer = i === total - 1; // el jugador sale el último
       const def = isPlayer ? carDef : rivalDefs[i % rivalDefs.length];
@@ -109,7 +109,7 @@ export class Race {
       this.playerAI = new BattleDriver(this.player, this, { skill: 1, seed: 99 });
       setupBattle(this);
     }
-    this.sfx.setEngine?.(carDef.motor === 'Nitro' ? 'nitro' : 'electric', carDef);
+    this.sfx.setEngine?.(carDef.motor === 'Eléctrico' ? 'electric' : 'nitro', carDef); // AUD-17: la gasolina va como el nitro
 
     // ---------- Objetos ----------
     this.items = new Items(this);

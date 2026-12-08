@@ -1,4 +1,4 @@
-import { CARS, carById, UPGRADES, upgradesFor, MAX_LEVEL, carUnlocked } from './cars.js';
+import { CARS, carById, UPGRADES, upgradesFor, MAX_LEVEL, carUnlocked, PACKS } from './cars.js';
 import { raceReward, upgradeLevelCost, STAR_PRIZE, FIRST_WIN, FIRST_WIN_MIN_CARS, diffTier } from './economy.js';
 import { TRACKS } from './tracks/index.js';
 import { DISCS, discUnlocked, carAllowed, carDiscs, MEDALS, MEDAL_REPEAT } from './disciplines.js';
@@ -40,10 +40,15 @@ if (profile.off) { // migración de la versión anterior (mejora entera quitada)
   delete profile.off;
 }
 
+// PAK-01: packs abiertos según las copas
+function refreshPacks() { for (const p of Object.values(PACKS)) p.open = DEV || (profile.cups[p.needs] ?? 99) <= 3; }
+refreshPacks();
+
 const listeners = new Set();
 export function onProfileChange(fn) { listeners.add(fn); }
 export function saveProfile() {
   if (DEV) profile.money = DEV_MONEY; // dinero infinito: comprar o vender no lo gasta
+  refreshPacks();
   try { localStorage.setItem(KEY, JSON.stringify(profile)); } catch { /* nada */ }
   for (const f of listeners) f(profile);
 }
@@ -167,6 +172,20 @@ export function grantStarters() {
   return out;
 }
 
+// PAK-01: regala el coche de cada pack recién abierto. Devuelve los packs nuevos.
+export function grantPacks() {
+  refreshPacks();
+  const out = [];
+  for (const p of Object.values(PACKS)) {
+    if (!p.open || profile.granted['pack:' + p.id]) continue;
+    profile.granted['pack:' + p.id] = true;
+    profile.owned[p.gift] ??= {};
+    out.push(p);
+  }
+  if (out.length) saveProfile();
+  return out;
+}
+
 // DEC-01: medalla en solitario. Paga cada medalla nueva; repetir sin mejorar da un premio pequeño.
 export function awardMedal(key, level) {
   const prev = profile.medals[key] || 0;
@@ -217,7 +236,6 @@ if (DEV) { // todas las copas abiertas, coches iniciales y el coche secreto
   for (const id of ['bronce', 'plata', 'oro', 'platino', 'derrape', 'trepa']) profile.cups[id] = 1;
   grantStarters();
   for (const c of CARS) if (c.secret) profile.owned[c.id] ??= {};
-  for (const c of CARS) if (c.pending) { c.pendingOpen = true; profile.owned[c.id] ??= {}; } // COC-30
   saveProfile();
   if (typeof document !== 'undefined') document.title = '🧪 Re-Back · dinero infinito';
 }

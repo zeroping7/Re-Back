@@ -2,6 +2,7 @@
 // Se construye a escala real (metros, +Z adelante, +Y arriba, suelo en y = 0) y carModel.js lo escala al tamaño del juego.
 // Las ruedas las monta carModel.js (giran y dirigen); aquí solo la carrocería, el interior y las luces.
 import * as THREE from 'three';
+import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 import { toCreasedNormals, mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 const L = { wb: 2.4, track: 1.5, R: 0.33, W: 1.74 };
@@ -178,6 +179,7 @@ function build(exhausts) {
   // ---------- Luces: piezas que siguen la superficie de la carrocería (se proyectan con rayos) ----------
   const ray = new THREE.Raycaster();
   body.updateMatrixWorld();
+  body.geometry.computeBoundsTree = computeBoundsTree; body.geometry.computeBoundsTree(); body.raycast = acceleratedRaycast; // muchos rayos para las luces (sin esto Brío tardaba segundos)
   const hit = (o, d) => { ray.set(o, d); const h = ray.intersectObject(body)[0]; return h ? { p: h.point, n: h.face.normal.clone() } : null; };
   // superficie de N×M puntos: fn(u, v) → { o, d } (origen y dirección del rayo)
   const surf = (fn, lift, m, flip, N = 12, M2 = 14) => {

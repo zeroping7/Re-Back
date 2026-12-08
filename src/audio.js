@@ -96,7 +96,7 @@ export class EngineVoice {
   }
 
   // mismo nombre que SampleVoice: el tipo y el tono salen de la ficha del coche
-  setCar(def, slot = 0) { this.setType(def?.motor === 'Nitro' ? 'nitro' : 'electric', carPitch(def) * (1 + slot * 0.02)); }
+  setCar(def, slot = 0) { this.setType(def?.motor && def.motor !== 'Eléctrico' ? 'nitro' : 'electric', carPitch(def) * (1 + slot * 0.02)); }
 
   silence(k = 0.05) { this.out.gain.setTargetAtTime(0, this.ctx.currentTime, k); }
 
@@ -141,7 +141,7 @@ export class SampleVoice {
   }
 
   setCar(def) {
-    const nitro = def?.motor === 'Nitro', s = def?.sound || [nitro ? 'n1' : 'e1', 1];
+    const nitro = !!def?.motor && def.motor !== 'Eléctrico', s = def?.sound || [nitro ? 'n1' : 'e1', 1]; // AUD-17: gasolina = bases g*
     const base = this.bank[s[0]] ? s[0] : nitro ? 'n1' : 'e1';
     this.pitch = s[1];
     if (base !== this.base) { this.base = base; this.type = this.bank[base].type; this._clear(0.04); }

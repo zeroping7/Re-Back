@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AUD-13: genera los bucles de motor (4 eléctricos + 4 nitro) → src/assets/engines.bin + engines.json
+"""AUD-13: genera los bucles de motor (4 eléctricos + 4 nitro + 2 gasolina, AUD-17) → src/assets/engines.bin + engines.json
 
 Cada sonido base se renderiza en régimen estacionario y de forma CIRCULAR (convolución y filtros en
 frecuencia, osciladores con nº entero de ciclos), así que cada bucle empalma sin clic. Por base:
@@ -86,6 +86,14 @@ NITRO = {
     "n4": dict(rpm_max=38000, idle=0.095, irregular=0.45,
                modes=[(1500, 0.0038, 1.0), (3000, 0.0034, 1.0), (4500, 0.003, 0.7), (6600, 0.0024, 0.45), (9000, 0.0018, 0.25)],
                thump=0.5, thump_f=210, scale=1.32, intake=0.55, mech=0.2, gear_hz=3800, gear_amp=0.035, hp=170),
+    # AUD-17: motores de gasolina de coche de calle (pack «Calle»): más graves, suaves y con varias explosiones por vuelta
+    # g1: 4 cilindros (2 explosiones por vuelta), ronco y con algo de petardeo · g2: 6 cilindros (3 por vuelta), lleno y redondo
+    "g1": dict(rpm_max=7800, fires=2, idle=0.115, irregular=0.35,
+               modes=[(160, 0.009, 1.0), (380, 0.007, 0.9), (820, 0.005, 0.55), (1600, 0.0035, 0.3), (2900, 0.0025, 0.12)],
+               thump=1.8, thump_f=65, scale=1.0, intake=0.75, mech=0.12, gear_hz=900, gear_amp=0.015, hp=35),
+    "g2": dict(rpm_max=7200, fires=3, idle=0.11, irregular=0.18,
+               modes=[(210, 0.008, 1.0), (470, 0.0065, 0.85), (1000, 0.0045, 0.5), (1900, 0.0032, 0.25), (3300, 0.0022, 0.1)],
+               thump=1.4, thump_f=80, scale=1.0, intake=0.6, mech=0.1, gear_hz=800, gear_amp=0.012, hp=40),
 }
 
 def nitro_layers(p):
@@ -97,8 +105,9 @@ def render_nitro(p, R, th, ls, seed):
     rng = np.random.default_rng(seed)
     n = int(round(ls * SR))
     ls = n / SR
-    K = max(2, int(round(R * p["rpm_max"] / 60.0 * ls)))
-    R_act = K / ls * 60.0 / p["rpm_max"]
+    fires = p.get("fires", 1)  # explosiones por vuelta (nitro RC: 1; gasolina: 2 o 3)
+    K = max(2, int(round(R * p["rpm_max"] / 60.0 * ls * fires)))
+    R_act = K / (ls * fires) * 60.0 / p["rpm_max"]
     period = n / K
     pos = (np.arange(K) + rng.uniform(0, 1)) * period
     sev = p["irregular"] * np.clip(1 - (R_act - p["idle"]) / 0.30, 0, 1) * (1 - 0.65 * th)
@@ -183,8 +192,8 @@ def main():
     blob = bytearray()
     meta = {"sr": SR, "mu": MU, "bases": {}}
     seed = 1000
-    for key in ["e1", "e2", "e3", "e4", "n1", "n2", "n3", "n4"]:
-        nitro = key[0] == "n"
+    for key in ["e1", "e2", "e3", "e4", "n1", "n2", "n3", "n4", "g1", "g2"]:
+        nitro = key[0] in "ng"  # la gasolina se comporta como el nitro (ralentí mínimo, petardeos)
         p = (NITRO if nitro else ELEC)[key]
         layers = nitro_layers(p) if nitro else ELEC_LAYERS
         loops = []

@@ -6,11 +6,12 @@ import { Race, FIXED, fmtTime, getBest } from './race.js';
 import { TRACKS, trackById, trackFromKey, VARIANTS, variantUnlocked, tracksFor, trackUnlocked, trackNeeds } from './tracks/index.js';
 import { DISCS, discById, discUnlocked, carAllowed, MODES, MEDALS, medalLevel, fmtPts } from './disciplines.js';
 import { ARENA, battleTime } from './battle.js';
-import { CARS, carById, UPGRADES, upgradesFor, MAX_LEVEL, carTuning, tractionName, carNeeds, carUnlocked } from './cars.js';
+import { CARS, carById, UPGRADES, upgradesFor, MAX_LEVEL, carTuning, tractionName, carNeeds, carUnlocked, packOpen } from './cars.js';
+import { prewarmReal } from './carModel.js';
 import { carStats } from './carstats.js';
 import {
   profile, isOwned, upgradesOf, ownedUpgrades, installedLevel, stepUpgrade, upgradeCost, sellValue, buyCar, sellCar, buyUpgrade, selectCar, raceReward, addMoney,
-  onProfileChange, carColor, setCarColor, carRim, setCarRim, rimDefault, setCupResult, firstWin, takeStar, STAR_PRIZE, checkSecret, starsGot, useDisc, grantStarters, awardMedal,
+  onProfileChange, carColor, setCarColor, carRim, setCarRim, rimDefault, setCupResult, firstWin, takeStar, STAR_PRIZE, checkSecret, starsGot, useDisc, grantStarters, grantPacks, awardMedal,
 } from './profile.js';
 import { CUPS, cupById, cupUnlocked, cupPrize, cupPayout, addPoints, standings, POINTS, cupsFor } from './cups.js';
 import { createColorPicker } from './colorpicker.js';
@@ -120,6 +121,7 @@ async function init() {
   let disc = discUnlocked(settings.disc, profile.cups) ? settings.disc : 'race'; // disciplina en curso (DIS-02)
   let cup = null; // { id, idx, table }
   grantStarters();
+  grantPacks(); // PAK-01
   const D = () => discById(disc);
   const modeDef = (m = mode) => MODES[disc].find((x) => x.go === m) || MODES[disc][0];
   const curTrack = () => { const id = disc === 'race' ? settings.track : settings.trk[disc]; return tracksFor(disc).some((t) => t.id === id || (t.revName && t.id + ':rev' === id)) ? id : tracksFor(disc)[0].id; }; // PLA-11 // CRW-26: 'senda:rev' = bajada como pista propia
@@ -224,9 +226,9 @@ async function init() {
   const trackPv = (t, inner = '') => `<div class="sw pv track" style="background-image:url(${PV}track-${t.id}.webp),linear-gradient(135deg,${t.color},#0003)">${inner}</div>`;
 
   // Tarjetas de los coches que tienes (preparar carrera y campeonato)
-  function carCards(el, rebuild) {
+  function carCards(el, rebuild, only = null) {
     el.innerHTML = '';
-    for (const d of CARS.filter((x) => isOwned(x.id) && carAllowed(x, disc))) {
+    for (const d of CARS.filter((x) => isOwned(x.id) && carAllowed(x, disc) && (!only || x.pack === only))) { // PAK-02: la Copa Calle solo con coches del pack
       const c = document.createElement('button');
       c.className = 'card' + (profile.selected === d.id ? ' sel' : '');
       const bar = (n, v) => `<div class="bar">${n}<i style="--v:${v * 20}%"></i></div>`;
@@ -332,10 +334,15 @@ async function init() {
       });
       el.append(b);
     }
-    carCards($('cup-cars'), buildCups);
+    // PAK-02: copa de un pack: solo sus coches (si el elegido no vale, se coge el primero tuyo del pack)
+    const pk = cupById(settings.cup).pack;
+    if (pk && carById(profile.selected).pack !== pk) { const own = CARS.find((x) => x.pack === pk && isOwned(x.id)); if (own) { selectCar(own.id, disc); room.showCar(own.id); } }
+    carCards($('cup-cars'), buildCups, pk || null);
   }
   $('btn-cup-go').addEventListener('click', () => {
     sfx.play('click');
+    const pk = cupById(settings.cup).pack;
+    if (pk && carById(profile.selected).pack !== pk) return; // PAK-02
     mode = 'cup';
     cup = { id: settings.cup, idx: 0, table: {} };
     startRace();
@@ -457,7 +464,7 @@ async function init() {
       btn(`Comprar · 🪙 ${coins(d.price)}`, 'buy', profile.money >= d.price, () => { if (buyCar(d.id, gDisc)) { sfx.play('finish'); buildGarage(); } });
     } else {
       btn(inUse(d.id) ? '✔ En uso' : 'Usar este', 'use', !inUse(d.id), () => { selectCar(d.id, gDisc); sfx.play('click'); if (garageReturn) leaveGarage(); else buildGarage(); });
-      const many = Object.keys(profile.owned).length > 1 && !d.starter && !d.pending; // COC-30: los pendientes no se venden
+      const many = Object.keys(profile.owned).length > 1 && !d.starter; // el regalo de un pack (starter) no se vende
       btn(`Vender · +🪙 ${coins(sellValue(d.id))}`, '', many, () => {
         if (confirm(`¿Vender ${d.name} por ${sellValue(d.id)} monedas?`) && sellCar(d.id)) { sfx.play('pass'); gSel = useDisc(gDisc) || null; buildGarage(); room.showCar(gSel); }
       });
@@ -533,6 +540,7 @@ async function init() {
         baseTuning: tuning, onFinish: showResults, camMode: settings.cam,
         star: cfg.practice && !def.variant && !def.disc ? { taken: !!profile.stars[def.id] } : null,
         battle: !!cfg.battle,
+        rivalPack: mode === 'cup' ? cupById(cup.id).pack || null : null, // PAK-02
         onStar: () => {
           const got = takeStar(def.id) ? STAR_PRIZE : 0;
           if (checkSecret()) setTimeout(() => { hud.message('🚀 ¡Coche secreto desbloqueado: Cometa!', 3.5, 'big'); sfx.play('cup'); }, 2600);
@@ -710,6 +718,7 @@ async function init() {
     if (prize) addMoney(prize);
     const opened = CUPS.filter((x, i) => !before[i] && cupUnlocked(x, profile.cups));
     const newDiscs = grantStarters(); // DIS-04
+    const newPacks = grantPacks(); // PAK-01
     loadToken++;
     if (race) { race.dispose(); race = null; }
     $('hud').classList.add('hidden');
@@ -721,7 +730,8 @@ async function init() {
     $('pod-unlock').innerHTML = [opened.length ? `🔓 ¡${opened.map((x) => x.name).join(' y ')} desbloqueada!` : '',
       newT.length ? `🗺️ Circuito${newT.length > 1 ? 's' : ''} nuevo${newT.length > 1 ? 's' : ''}: <b>${newT.map((t) => t.name).join(' y ')}</b>` : '',
       newC.length ? `🚗 Ya puedes comprar: <b>${newC.map((x) => x.name).join(' y ')}</b>` : '',
-      ...newDiscs.map((d) => `${d.icon} ¡Nueva disciplina: <b>${d.name}</b>! Regalo: ${carById(d.starter).name}`)].filter(Boolean).join('<br>');
+      ...newDiscs.map((d) => `${d.icon} ¡Nueva disciplina: <b>${d.name}</b>! Regalo: ${carById(d.starter).name}`),
+      ...newPacks.map((p) => `${p.icon} ¡Nuevo ${p.name}: coches de calle y su copa! Regalo: <b>${carById(p.gift).name}</b>`)].filter(Boolean).join('<br>');
     room.showPodium(table);
     room.setView('podium');
     sfx.stopAmbient();
@@ -800,6 +810,7 @@ async function init() {
     },
   };
 
+  if (!params.has('test')) prewarmReal(CARS.filter((c) => c.real && packOpen(c)).map((c) => c.real)); // PAK-03
   // modo prueba: salta los menús
   if (params.has('test')) {
     $('start').classList.add('hidden');
@@ -813,7 +824,7 @@ async function init() {
     mode = params.has('practice') ? 'practice' : params.has('battle') ? 'battle' : params.has('solo') ? 'solo' : 'race';
     if (params.get('track')) { disc = trackById(params.get('track')).disc || 'race'; settings.trk[disc] = params.get('track'); }
     if (params.get('disc')) disc = params.get('disc');
-    if (params.has('unlock')) { profile.cups.bronce = 1; profile.cups.plata = 1; profile.cups.oro = 1; grantStarters(); }
+    if (params.has('unlock')) { profile.cups.bronce = 1; profile.cups.plata = 1; profile.cups.oro = 1; grantStarters(); grantPacks(); }
     if (!params.get('car')) useDisc(disc);
     sfx.start();
     if (params.get('cup')) { mode = 'cup'; cup = { id: params.get('cup'), idx: +(params.get('cupIdx') || 0), table: {} }; }

@@ -7,6 +7,7 @@ Stack: Three.js (low-poly) + Rapier (físicas) + Vite, empaquetado con Capacitor
 - **APK (última versión):** https://zeroping7.github.io/Re-Back/re-back.apk
   (alternativa: https://github.com/zeroping7/Re-Back/releases/latest)
 
+- 8-dic-2026: **pack «Calle» completo** (PAK-01..03, COC-35, AUD-17): se abre con la Copa Plata y regala la Brisa; Brío 5.500, Viento 7.500, Siroco 9.000, Cierzo 11.000 (pide Oro); **Copa Calle** contra coches del pack (premio 3.000); coches un 8 % más grandes; motor de gasolina propio; arreglado el tirón al elegir un coche realista la primera vez; fotos de coches y circuitos rehechas.
 - 8-dic-2026: pack «Calle»: quinto coche, **Siroco**, berlina de rally 4x4 de 4 puertas con aletas anchas, toma en el capó y alerón (COC-34, `src/realcars/siroco.js`). Como los otros cuatro: precio y desbloqueo pendientes, solo con el enlace de pruebas (Garaje › Carrera).
 - 8-dic-2026: pack «Calle»: cuarto coche, **Brisa**, compacto de 3 puertas de formas redondeadas (COC-33, `src/realcars/brisa.js`). Igual que los otros tres: precio y desbloqueo pendientes, solo con el enlace de pruebas (Garaje › Carrera).
 - 8-dic-2026: **solo radio**: retirada la música procedimental (AUD-07/09); la radio suena también en menús (sin mando) y se calla en segundo plano. Para añadir canciones: línea en `tools/music/fuentes.txt` + entrada en `TRACKS` de `src/radio.js`.

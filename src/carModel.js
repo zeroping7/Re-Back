@@ -1142,6 +1142,14 @@ function plateMat(n) {
 // La carrocería se construye a escala real y se reduce con def.realScale; las ruedas son las del modelo real,
 // montadas en los anclajes de la física (pivote: dirección; hijo 0: giro), como las de los coches RC.
 const REAL = { viento: { build: buildViento, wheel: vientoWheel, dims: VIENTO }, brio: { build: buildBrio, wheel: brioWheel, dims: BRIO }, cierzo: { build: buildCierzo, wheel: cierzoWheel, dims: CIERZO }, brisa: { build: buildBrisa, wheel: brisaWheel, dims: BRISA }, siroco: { build: buildSiroco, wheel: sirocoWheel, dims: SIROCO } };
+// PAK-03: las plantillas de los coches realistas tardan en construirse (rayos de las luces); se preparan en ratos libres
+// del menú, una a una, para que elegir uno por primera vez no congele el juego
+export function prewarmReal(ids) {
+  const todo = [...new Set(ids)].filter((id) => REAL[id]), m = new THREE.MeshStandardMaterial();
+  const idle = (f) => (globalThis.requestIdleCallback ? requestIdleCallback(f, { timeout: 3000 }) : setTimeout(f, 60));
+  const step = () => { const id = todo.shift(); if (!id) return; try { REAL[id].build(m); } catch { /* se construirá al usarlo */ } setTimeout(() => idle(step), 500); };
+  setTimeout(() => idle(step), 2500);
+}
 function buildRealModel(def, color, WHEELS, CONN_Y, rim) {
   const R = REAL[def.real], k = def.realScale;
   const g = new THREE.Group();

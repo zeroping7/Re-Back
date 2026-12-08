@@ -8,7 +8,7 @@ const seen = new Map();
 for (const c of CARS) {
   const [base, pitch] = c.sound || [];
   const b = meta.bases[base];
-  const want = c.motor === 'Nitro' ? 'nitro' : 'electric';
+  const want = c.motor === 'Eléctrico' ? 'electric' : 'nitro'; // AUD-17: gasolina usa bases de tipo nitro
   if (!b) { console.log('✗', c.id, 'sin sonido válido', c.sound); bad++; continue; }
   if (b.type !== want) { console.log('✗', c.id, `motor ${c.motor} pero base ${base} es ${b.type}`); bad++; }
   if (!(pitch >= 0.7 && pitch <= 1.3)) { console.log('✗', c.id, 'tono fuera de 0,7-1,3', pitch); bad++; }

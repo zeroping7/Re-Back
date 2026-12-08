@@ -22,6 +22,9 @@ coche en uso, copas y estrellas.
 | ECO-14 | Clave de guardado `reback.profile.v2`. Si no existe pero hay una partida `v1`, se migra entera (dinero, coches, mejoras, copas, estrellas, medallas); solo empieza de cero quien no tenía partida | ✅ |
 | ECO-15 | **Online**: las carreras online darán monedas, menos que en solitario (propuesta: 50 % del premio de carrera, sin primeras victorias). Se hace con NET-08 | 📝 |
 | ECO-16 | **Circuitos mucho más largos** que los demás de su disciplina llevan un factor de premio de carrera (`payK` en la definición del circuito). El volcán: ×1,6 (dura ~1,6 veces lo que La maqueta, subiendo y bajando). Las medallas pagan lo mismo que en cualquier circuito (1.900 la subida y 1.900 la bajada, una sola vez) | ✅ |
+| PAK-01 | **Packs de coches** (`PACKS` en `cars.js`, petición #119). El pack «Calle» se abre quedando entre los 3 primeros de la **Copa Plata**: el podio lo anuncia y **regala la Brisa** (`grantPacks`, una vez, `granted['pack:calle']`). Antes de abrirse sus coches no salen en Garaje ni tarjetas (`carAllowed`). Precios Brío 5.500 · Viento 7.500 · Siroco 9.000 · Cierzo 11.000 (pide Oro). Lleva **su propia cuenta** en `tests/economy.mjs` (como una disciplina): 33.000 ≈ 63 carreras, escalera sin saltos de más del doble | ✅ |
+| PAK-02 | **Copa Calle** (🚦, se abre con la Plata): Normal, 3 vueltas, 4 coches, jardín → parque → súper → salón al revés, premio 3.000. Solo con coches del pack (las tarjetas solo muestran esos y se elige uno tuyo) y **contra coches del pack** (`rivalPack` en `Race`). Criterio: `PACK=calle node tests/racesim.mjs super 3 3 siroco` → todos terminan y los rivales son del pack | ✅ |
+| PAK-03 | **Sin tirones al elegir un coche realista**: las plantillas (rayos de las luces) se preparan en ratos libres del menú, una a una (`prewarmReal` en `carModel.js`); antes la Brisa/Brío congelaban el juego la primera vez | ✅ |
 
 ## Ritmo buscado (decidido el 12 nov 2026)
 
@@ -58,6 +61,7 @@ Fórmulas en `src/economy.js`. Precios en `src/cars.js`, copas en `src/cups.js`,
 | Platino | Experto | 3 | 5 | salón al revés → parque espejo → museo al revés → muelle espejo | 7.000 |
 | Derrape (Drift) | Por puntos | 2 | 3 | cocina → garaje → cocina al revés | 2.500 |
 | Obstáculos | Normal | 2 | 3 | maqueta → maqueta al revés | 2.500 |
+| Calle (pack) | Normal | 3 | 3 (del pack) | jardín → parque → súper → salón al revés | 3.000 |
 
 Puntos por carrera: 10 · 6 · 4 · 3 · 2 · 1. Desempate: más victorias y luego mejor puesto en la última carrera.
 Abandonar una copa (pausa o resultados) pierde los puntos; se puede reiniciar la carrera en curso.

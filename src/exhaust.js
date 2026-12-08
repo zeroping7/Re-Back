@@ -40,7 +40,7 @@ const rnd = (a) => (Math.random() * 2 - 1) * a;
 // Un paso fijo: actualiza las vueltas y echa las bocanadas por todos los escapes del coche.
 // near: el coche está cerca del jugador (si no, solo se siguen las vueltas) · hidden: no emitir (cámara pegada al escape)
 export function updateExhaust(car, particles, dt, { slip = 0, near = true, hidden = false } = {}) {
-  if (car.def.motor !== 'Nitro') return 0;
+  if (car.def.motor === 'Eléctrico') return 0; // nitro y gasolina echan humo
   const rpm = engineRpm(car, dt, slip);
   const list = car.model.userData.exhausts;
   if (!near || hidden || !list?.length) return 0;
