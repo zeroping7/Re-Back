@@ -19,6 +19,7 @@ import { Controls } from './controls.js';
 import { PadInput } from './gamepad.js';
 import { Hud } from './hud.js';
 import { Sfx } from './audio.js';
+import { Radio, TRACKS as RADIO_TRACKS } from './radio.js';
 import { tuning, TUNING_DEFS, GRIP_KEYS as GT_KEYS, saveGrip } from './tuning.js';
 import { DRIFT_DEFS, driftVals, applyDriftTune, resetDriftTune, driftText } from './driftTune.js';
 
@@ -90,6 +91,10 @@ async function init() {
   const envMap = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
   const sfx = new Sfx();
+  let raceTheme = null; // AUD-16: si la radio falla, vuelve la música del circuito
+  const radio = new Radio({ onFail: () => { if (race) sfx.startMusic('race', raceTheme); } });
+  radio.mount(document.getElementById('hud'));
+  document.querySelector('#opt-credits ul').innerHTML = RADIO_TRACKS.map((t) => `<li>«${t.title}» · ${t.author} · ${t.lic} · OpenGameArt.org</li>`).join('');
   const controls = new Controls();
   controls.autoGas = !!settings.autoGas;
   const pad = new PadInput(controls);
@@ -344,8 +349,8 @@ async function init() {
 
   function buildSettings() {
     seg('opt-sound', [[false, 'Sí'], [true, 'No']], () => sfx.muted, (v) => sfx.setMuted(v));
-    seg('opt-music', [[true, 'Sí'], [false, 'No']], () => sfx.musicOn, (v) => { sfx.setMusic(v); buildSettings(); });
-    seg('opt-music2', [[true, 'Sí'], [false, 'No']], () => sfx.musicOn, (v) => { sfx.setMusic(v); buildSettings(); });
+    seg('opt-music', [[true, 'Sí'], [false, 'No']], () => sfx.musicOn, (v) => { sfx.setMusic(v); radio.setEnabled(v); buildSettings(); });
+    seg('opt-music2', [[true, 'Sí'], [false, 'No']], () => sfx.musicOn, (v) => { sfx.setMusic(v); radio.setEnabled(v); buildSettings(); });
     seg('opt-steer', [['buttons', 'Flechas'], ['bar', 'Barra'], ['float', 'Flotante'], ['tilt', 'Inclinar']], () => controls.mode, (v) => controls.setMode(v)); // UX-31
     for (const id of ['opt-sens', 'opt-sens2']) seg(id, [[0.6, '60%'], [0.8, '80%'], [1, '100%'], [1.25, '125%'], [1.5, '150%']], () => controls.sens, (v) => { controls.setSens(v); buildSettings(); }); // UX-29
     seg('opt-autogas', [[true, 'Sí'], [false, 'No']], () => !!settings.autoGas, (v) => { settings.autoGas = v; controls.autoGas = v; saveSettings(); });
@@ -549,7 +554,8 @@ async function init() {
       resize();
       $('loading').classList.add('hidden');
       $('hud').classList.remove('hidden');
-      sfx.startMusic('race', cfg.battle ? 'batalla' : def.music || def.id);
+      raceTheme = cfg.battle ? 'batalla' : def.music || def.id;
+      if (radio.start()) sfx.stopMusic(); else sfx.startMusic('race', raceTheme);
       sfx.startAmbient(cfg.battle ? 'salon' : def.ambient || def.id);
     }, 30));
   }
@@ -612,6 +618,7 @@ async function init() {
     if (on) $('btn-gtune').classList.toggle('hidden', race.disc !== 'race');
     showScreen(on ? 'm-pause' : null);
     if (on) { sfx.stopEngine(); sfx.duckAmbient(true); } else sfx.duckAmbient(false);
+    radio.setPaused(on);
   }
   controls.onPause = () => pause(!race?.paused);
   $('btn-pause').addEventListener('click', () => pause(true));
@@ -624,6 +631,7 @@ async function init() {
     $('hud').classList.add('hidden');
     $('loading').classList.add('hidden');
     sfx.stopAmbient();
+    radio.stop();
     sfx.startMusic('menu');
     showScreen('m-main');
   }
@@ -720,6 +728,7 @@ async function init() {
     room.showPodium(table);
     room.setView('podium');
     sfx.stopAmbient();
+    radio.stop();
     sfx.startMusic('menu');
     sfx.play(place <= 3 ? 'cup' : 'pass');
     cup = null; mode = 'race';

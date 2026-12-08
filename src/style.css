@@ -490,3 +490,22 @@ body.pad-mode #steer-bar, body.pad-mode #steer-float { display: none !important;
 .cp-row { display: flex; align-items: center; gap: 10px; }
 .cp-cur { width: 34px; height: 34px; border-radius: 10px; border: 2px solid #fff; flex: none; }
 .cp-reset { flex: 1; padding: 8px; border-radius: 10px; background: #ffffff22; font-weight: 800; font-size: 13px; }
+
+/* UX-36: radio de la carrera (arriba en el centro) */
+#radio {
+  position: absolute; left: 50%; top: 8px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 4px; padding: 3px 4px;
+  max-width: min(320px, 42vw); border-radius: 14px;
+  background: #0007; backdrop-filter: blur(4px); box-shadow: 0 2px 0 #0006;
+  pointer-events: auto;
+}
+#radio.hidden { display: none; }
+#radio .r-btn { width: 36px; height: 36px; flex: none; border-radius: 10px; font-size: 16px; line-height: 36px; padding: 0; background: #ffffff1a; }
+#radio .r-btn:active { background: #ffffff44; }
+#radio .r-info { min-width: 0; flex: 1; display: flex; flex-direction: column; line-height: 1.1; padding: 0 4px; text-align: center; }
+#radio .r-info b, #radio .r-info small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#radio .r-info b { font-size: 13px; }
+#radio .r-info small { font-size: 10px; opacity: .7; }
+#opt-credits { margin-top: 10px; font-size: 12px; opacity: .85; text-align: left; }
+#opt-credits summary { cursor: pointer; font-weight: 700; }
+#opt-credits ul { margin: 6px 0 0; padding-left: 18px; }
