@@ -22,11 +22,15 @@ jobs:
             [ -z "$id" ] && continue
             [ -f "public/music/$id.ogg" ] && continue
             case "$file" in
+              https://pixabay.com/*)
+                page=$(curl -fsSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" -H "Accept-Language: es" "$file" || true)
+                echo "   página: ${#page} bytes"
+                url=$(printf '%s' "$page" | grep -oE 'https:\\?/\\?/cdn\.pixabay\.com\\?/(download\\?/)?audio\\?/[^"?]+\.mp3' | head -1 | sed 's|\\/|/|g') ;;
               https://*) url=$(curl -fsSL -A "Mozilla/5.0" "$file" | grep -oE '/sites/default/files/[^"]+\.(mp3|ogg|wav)' | grep -v '/styles/' | head -1 | sed 's/ /%20/g; s|^|https://opengameart.org|') ;;
               *) url="https://opengameart.org/sites/default/files/$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$file")" ;;
             esac
             echo "== $id <- $url"
-            if curl -fsSL -A "Mozilla/5.0" -o "tmp/$id.src" "$url"; then
+            if [ -n "$url" ] && curl -fsSL -A "Mozilla/5.0" -H "Referer: https://pixabay.com/" -o "tmp/$id.src" "$url"; then
               ffmpeg -nostdin -loglevel error -y -i "tmp/$id.src" -vn -ac 2 -ar 44100 -c:a libvorbis -q:a 3 "public/music/$id.ogg" && ls -la "public/music/$id.ogg"
             else
               echo "::warning::no se pudo bajar $id"

@@ -130,3 +130,4 @@ Todo lo que el usuario ha pedido, en orden, y lo que se decidió. Las specs refl
 | 115 | Música sin derechos estilo Dover / Tony Hawk y una radio arriba en el centro para cambiar de canción o pausar | AUD-16, UX-36 ✅ |
 | 116 | Pack «Calle»: cuarto coche, compacto de 3 puertas (preview «Brisa», redondeado) subido al juego; desbloqueo después | COC-33 ✅ |
 | 116 | Quitar la música del juego y dejar solo la radio (se añadirán más canciones) | AUD-16 ✅, AUD-07/09 retiradas |
+| 117 | Añadir a la radio 5 canciones punk/grunge de Pixabay | AUD-16 |

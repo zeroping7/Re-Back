@@ -1,4 +1,4 @@
-// AUD-16 / UX-36: radio con canciones libres (OpenGameArt, CC0 / CC-BY). Es la única música del juego:
+// AUD-16 / UX-36: radio con canciones libres (OpenGameArt CC0 / CC-BY y Pixabay License). Es la única música del juego:
 // suena en menús y en carrera; el mando solo se ve en carrera. Archivos en public/music/<id>.ogg.
 
 export const TRACKS = [
@@ -9,6 +9,11 @@ export const TRACKS = [
   { id: 'punk-sound', title: 'Punk Sound', author: 'bariq18', lic: 'CC-BY 4.0' },
   { id: 'purge', title: 'Purge', author: 'Sygil', lic: 'CC-BY 4.0' },
   { id: 'fuzz-rock', title: 'Classic Fuzz Rock', author: 'Bogart VGM', lic: 'CC-BY 4.0' },
+  { id: 'park-dreams', title: 'Park Dreams', author: 'SoundUniverseStudio', lic: 'Pixabay', src: 'Pixabay.com' },
+  { id: 'pop-punk', title: 'Pop Punk Rock', author: 'MagpieMusic', lic: 'Pixabay', src: 'Pixabay.com' },
+  { id: 'punk-rock', title: 'Punk Rock', author: 'The_Mountain', lic: 'Pixabay', src: 'Pixabay.com' },
+  { id: 'grunge-rock', title: 'Grunge Rock', author: 'SigmaMusicArt', lic: 'Pixabay', src: 'Pixabay.com' },
+  { id: 'grunge-punk', title: 'Grunge Punk', author: '331music', lic: 'Pixabay', src: 'Pixabay.com' },
 ];
 
 const VOL = 0.55;

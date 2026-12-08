@@ -93,7 +93,7 @@ async function init() {
   const sfx = new Sfx();
   const radio = new Radio(); // AUD-16: única música del juego (menús y carrera)
   radio.mount(document.getElementById('hud'));
-  document.querySelector('#opt-credits ul').innerHTML = RADIO_TRACKS.map((t) => `<li>«${t.title}» · ${t.author} · ${t.lic} · OpenGameArt.org</li>`).join('');
+  document.querySelector('#opt-credits ul').innerHTML = RADIO_TRACKS.map((t) => `<li>«${t.title}» · ${t.author} · ${t.lic} · ${t.src || 'OpenGameArt.org'}</li>`).join('');
   const controls = new Controls();
   controls.autoGas = !!settings.autoGas;
   const pad = new PadInput(controls);
