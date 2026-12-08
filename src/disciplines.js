@@ -10,7 +10,8 @@ export const discUnlocked = (id, cups = {}) => { const d = discById(id); return 
 
 // DCO-01: disciplinas en las que corre un coche
 export const carDiscs = (def) => def.disc || ['race'];
-export const carAllowed = (def, disc) => carDiscs(def).includes(disc);
+// COC-30: los coches pendientes (pack «Calle» sin precio decidido) solo salen con el enlace de pruebas
+export const carAllowed = (def, disc) => (!def.pending || def.pendingOpen) && carDiscs(def).includes(disc);
 
 // Modos de cada disciplina (DIS-01). go = modo interno de main.js
 export const MODES = {

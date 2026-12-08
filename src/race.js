@@ -82,7 +82,7 @@ export class Race {
     // rivales de la clase que toca según la dificultad (como las copas por categorías)
     const disc = this.disc;
     const pool = (disc === 'race' ? rivalPool(difficulty) : CARS.filter((c) => carAllowed(c, disc) && !c.secret)).filter((c) => c.id !== carDef.id); // DCO-05
-    const rivalDefs = pool.length ? pool : CARS.filter((c) => c.id !== carDef.id);
+    const rivalDefs = pool.length ? pool : CARS.filter((c) => c.id !== carDef.id && !c.pending);
     for (let i = 0; i < total; i++) {
       const isPlayer = i === total - 1; // el jugador sale el último
       const def = isPlayer ? carDef : rivalDefs[i % rivalDefs.length];

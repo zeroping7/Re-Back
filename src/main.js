@@ -453,7 +453,7 @@ async function init() {
       btn(`Comprar · 🪙 ${coins(d.price)}`, 'buy', profile.money >= d.price, () => { if (buyCar(d.id, gDisc)) { sfx.play('finish'); buildGarage(); } });
     } else {
       btn(inUse(d.id) ? '✔ En uso' : 'Usar este', 'use', !inUse(d.id), () => { selectCar(d.id, gDisc); sfx.play('click'); if (garageReturn) leaveGarage(); else buildGarage(); });
-      const many = Object.keys(profile.owned).length > 1 && !d.starter;
+      const many = Object.keys(profile.owned).length > 1 && !d.starter && !d.pending; // COC-30: los pendientes no se venden
       btn(`Vender · +🪙 ${coins(sellValue(d.id))}`, '', many, () => {
         if (confirm(`¿Vender ${d.name} por ${sellValue(d.id)} monedas?`) && sellCar(d.id)) { sfx.play('pass'); gSel = useDisc(gDisc) || null; buildGarage(); room.showCar(gSel); }
       });

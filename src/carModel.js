@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { buildViento, vientoWheel, VIENTO } from './realcars/viento.js';
 
 // Modelo de buggy RC 1:10 hecho por código.
 // Ejes: +Z adelante, +Y arriba, +X izquierda. Se anima la suspensión (trapecios, amortiguadores, palieres).
@@ -246,6 +247,7 @@ if (uDirt > 0.002) {
 }
 
 export function buildCarModel(def, color, WHEELS, CONN_Y, rim) {
+  if (def.real) return buildRealModel(def, color, WHEELS, CONN_Y, rim); // COC-30: pack «Calle» (coches realistas)
   const WHEEL_R = def.wheelR;
   const g = new THREE.Group();
   const paint = mats(color, def.number || '7', def.pattern || 'stripes');
@@ -649,6 +651,7 @@ function bodyTexture(color, number, pattern = 'stripes') {
     x.fillStyle = '#ffffff'; x.fillRect(0, 20, 512, 26); x.fillRect(0, 210, 512, 26);
     x.fillStyle = '#2e7d32'; x.fillRect(0, 46, 512, 10); x.fillRect(0, 200, 512, 10);
   }
+  if (pattern === 'street') { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; } // COC-30: pintura lisa
   // dorsal en el capó (hacia +Z = derecha de la textura)
   x.fillStyle = '#ffffff';
   x.beginPath(); x.arc(400, 128, 34, 0, Math.PI * 2); x.fill();
@@ -1129,4 +1132,38 @@ function plateMat(n) {
   const m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2 });
   plateCache.set(n, m);
   return m;
+}
+
+// ---------- COC-30: coches realistas (pack «Calle») ----------
+// La carrocería se construye a escala real y se reduce con def.realScale; las ruedas son las del modelo real,
+// montadas en los anclajes de la física (pivote: dirección; hijo 0: giro), como las de los coches RC.
+const REAL = { viento: { build: buildViento, wheel: vientoWheel, dims: VIENTO } };
+function buildRealModel(def, color, WHEELS, CONN_Y, rim) {
+  const R = REAL[def.real], k = def.realScale;
+  const g = new THREE.Group();
+  const paint = mats(color, '', 'street');
+  paint.metalness = 0.45; paint.roughness = 0.3;
+  const parts = R.build(paint);
+  // altura de la carrocería: el buje en reposo (def.realHub, local) coincide con el de la rueda del modelo real
+  parts.body.scale.setScalar(k);
+  parts.body.position.y = def.realHub - R.dims.R * k;
+  g.add(parts.body);
+  const exhausts = parts.exhausts.map((e) => ({ pos: e.pos.multiplyScalar(k).add(parts.body.position), dir: e.dir }));
+  const rimMat = rim ? new THREE.MeshStandardMaterial({ color: rim, metalness: 0.9, roughness: 0.3 }) : null;
+  const wheels = WHEELS.map((w) => {
+    const pivot = new THREE.Group(), spin = new THREE.Group();
+    const { spin: wh, fixed } = R.wheel();
+    if (rimMat) wh.traverse((o) => { if (o.isMesh && o.material.color?.getHexString() === 'c3c8ce') o.material = rimMat; });
+    for (const o of [wh, fixed]) { o.scale.setScalar(k); if (w.x < 0) o.rotation.y = Math.PI; }
+    spin.add(wh); pivot.add(spin, fixed);
+    pivot.position.set(w.x, def.realHub, w.z);
+    g.add(pivot);
+    return pivot;
+  });
+  const antenna = new THREE.Object3D(); g.add(antenna); // no lleva antena; car.js la mueve igualmente
+  const dynamic = new Set([antenna, ...wheels]);
+  const shell = mergeStatic(g, dynamic);
+  const dmg = makeDamage(shell, paint);
+  g.userData = { ...dmg, exhausts, detail: [], wheels, antenna, antennaBase: new THREE.Vector3(), tailMat: parts.tailMat, revMat: parts.revMat, updateSuspension() {}, paint };
+  return g;
 }

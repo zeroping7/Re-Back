@@ -116,6 +116,17 @@ export const CARS = [
     stats: { vel: 5, acel: 5, manejo: 5 },
     dk: { p: 1.10, s: 1.12 }, // DRI-17: potencia y giro en Drift (1 = el de siempre)
   },
+  // COC-30: pack «Calle» (coches realistas, diseño propio). Precio y desbloqueo pendientes de decidir:
+  // `pending` lo oculta del juego normal; con el enlace de pruebas (dinero infinito) aparece y es tuyo.
+  {
+    id: 'viento', pending: true, pack: 'calle', real: 'viento', realScale: 0.6, realHub: -0.236, disc: ['race'], price: 0,
+    name: 'Viento', desc: 'Descapotable deportivo de dos plazas', color: '#b5121b', pattern: 'street', number: '',
+    clase: 'Calle', motor: 'Nitro', sound: ['n2', 1.06], mass: 8.5, rearBias: 100,
+    wheelR: 0.198, wheelX: 0.45, wheelZf: 0.72, wheelZr: -0.72,
+    mods: { engine: 1.12, maxSpeed: 1.05, grip: 1.04, steer: 1.0, susp: 1.2 },
+    feel: { gf: 1.0, gr: 0.97, steerRate: 1.05, wt: 1.1, po: 0.7, pitch: 0.8 }, // tracción trasera viva pero noble
+    stats: { vel: 4, acel: 3, manejo: 4 },
+  },
   // DCO-03: coches de Obstáculos (camiones lentos, ruedas grandes, mucha suspensión y agarre)
   {
     id: 'cabra', disc: ['obst'], starter: true, price: 1500, name: 'Cabra', desc: 'Tu primer trepador: sube por donde sea', color: '#c9a45c', style: 'jeep', number: '14', pattern: 'stripes', rimColor: '#3e2723',
@@ -154,7 +165,7 @@ export const carUnlocked = (def, cups = {}) => { const n = carNeeds(def); return
 export const CLASSES = ['Novato', 'Aficionado', 'Avanzado', 'Semi-pro', 'Pro'];
 export function rivalPool(diff) {
   const lo = diff < 0.9 ? 0 : diff < 1 ? 1 : 2, hi = lo === 2 ? 4 : lo + 1;
-  return CARS.filter((c) => { if (!(c.disc || ['race']).includes('race')) return false; const k = CLASSES.indexOf(c.clase); return !c.secret && k >= lo && k <= hi; });
+  return CARS.filter((c) => { if (!(c.disc || ['race']).includes('race')) return false; const k = CLASSES.indexOf(c.clase); return !c.secret && !c.pending && k >= lo && k <= hi; });
 }
 // Texto de la tracción para la ficha
 export function tractionName(def, base = 90) {

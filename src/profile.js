@@ -217,6 +217,7 @@ if (DEV) { // todas las copas abiertas, coches iniciales y el coche secreto
   for (const id of ['bronce', 'plata', 'oro', 'platino', 'derrape', 'trepa']) profile.cups[id] = 1;
   grantStarters();
   for (const c of CARS) if (c.secret) profile.owned[c.id] ??= {};
+  for (const c of CARS) if (c.pending) { c.pendingOpen = true; profile.owned[c.id] ??= {}; } // COC-30
   saveProfile();
   if (typeof document !== 'undefined') document.title = '🧪 Re-Back · dinero infinito';
 }

@@ -123,3 +123,4 @@ Todo lo que el usuario ha pedido, en orden, y lo que se decidió. Las specs refl
 | 108 | Rediseñar el resto de circuitos (menos salón y Obstáculos) y turbos siempre a la entrada de recta, lejos de curvas en los dos sentidos | CIR-32 ✅ |
 | 109 | Los dos circuitos de drift se parecen: El garaje con trazado tipo óvalo con carrusel | DRI-10 ✅ |
 | 110 | Como experto en coches RC: que los coches de Carrera se sientan más reales, cada uno con su personalidad (rama `coches`, fusionada en main) | FIS-49, COC-29 ✅ |
+| 111 | Pack de coches realistas: primer coche (descapotable de diseño propio, preview «Viento») subido al juego; precio y desbloqueo se deciden cuando estén todos | COC-30 ✅ |
