@@ -5,4 +5,4 @@ nightshade|nightshade.mp3
 not-trash|trash1.91_v1ext.ogg
 punk-sound|In Game.wav
 purge|purge.wav
-fuzz-rock|https://opengameart.org/content/classic-fuzz-rock
+fuzz-rock|Classic Fuzz Rock_1.mp3
