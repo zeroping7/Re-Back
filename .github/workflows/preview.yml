@@ -1,0 +1,57 @@
+name: Preview de rama (APK)
+
+# Ramas de pruebas: compila el APK y lo publica como pre-release propia (no toca la web ni el APK de main)
+on:
+  push:
+    branches-ignore: [main, gh-pages]
+    paths-ignore: ['server/**', '.github/workflows/server.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: APK de la rama
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm run build
+        env:
+          VERSION_NAME: ${{ github.ref_name }}-${{ github.run_number }}
+      - run: npx cap sync android
+      - name: Nombre e id propios (se instala junto al APK bueno)
+        run: sed -i 's#>Re-Back<#>Re-Back ${{ github.ref_name }}<#' android/app/src/main/res/values/strings.xml
+      - name: Gradle assembleDebug
+        working-directory: android
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          APP_ID_SUFFIX: .${{ github.ref_name }}
+          VERSION_NAME: ${{ github.ref_name }}-${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk re-back-${{ github.ref_name }}.apk
+      - name: Publicar pre-release de la rama
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: rama-${{ github.ref_name }}
+          name: Re-Back rama ${{ github.ref_name }} (${{ github.ref_name }}-${{ github.run_number }})
+          body: |
+            APK de pruebas de la rama `${{ github.ref_name }}` (commit ${{ github.sha }}). No es la versión publicada.
+          prerelease: true
+          make_latest: false
+          files: re-back-${{ github.ref_name }}.apk

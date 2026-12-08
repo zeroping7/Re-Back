@@ -9,6 +9,8 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode = Integer.parseInt(System.getenv("VERSION_CODE") ?: "1")
         versionName = System.getenv("VERSION_NAME") ?: "0.1.0"
+        // APK de ramas de pruebas: se instala aparte del bueno (ver .github/workflows/preview.yml)
+        if (System.getenv("APP_ID_SUFFIX")) applicationIdSuffix = System.getenv("APP_ID_SUFFIX")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
