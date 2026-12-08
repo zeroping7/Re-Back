@@ -14,7 +14,7 @@ export const TRACKS = [
 ];
 
 const VOL_MENU = 0.55;
-const VOL_RACE = 0.25; // AUD-16: en carrera, más baja para oír el motor y los efectos
+const VOL_RACE = 0.15; // AUD-16: en carrera, más baja para oír el motor y los efectos
 const base = (import.meta.env?.BASE_URL || './') + 'music/';
 
 export class Radio {
