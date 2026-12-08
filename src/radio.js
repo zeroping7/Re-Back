@@ -9,14 +9,12 @@ export const TRACKS = [
   { id: 'punk-sound', title: 'Punk Sound', author: 'bariq18', lic: 'CC-BY 4.0' },
   { id: 'purge', title: 'Purge', author: 'Sygil', lic: 'CC-BY 4.0' },
   { id: 'fuzz-rock', title: 'Classic Fuzz Rock', author: 'Bogart VGM', lic: 'CC-BY 4.0' },
-  { id: 'park-dreams', title: 'Park Dreams', author: 'SoundUniverseStudio', lic: 'Pixabay', src: 'Pixabay.com' },
   { id: 'pop-punk', title: 'Pop Punk Rock', author: 'MagpieMusic', lic: 'Pixabay', src: 'Pixabay.com' },
-  { id: 'punk-rock', title: 'Punk Rock', author: 'The_Mountain', lic: 'Pixabay', src: 'Pixabay.com' },
-  { id: 'grunge-rock', title: 'Grunge Rock', author: 'SigmaMusicArt', lic: 'Pixabay', src: 'Pixabay.com' },
   { id: 'grunge-punk', title: 'Grunge Punk', author: '331music', lic: 'Pixabay', src: 'Pixabay.com' },
 ];
 
-const VOL = 0.55;
+const VOL_MENU = 0.55;
+const VOL_RACE = 0.25; // AUD-16: en carrera, más baja para oír el motor y los efectos
 const base = (import.meta.env?.BASE_URL || './') + 'music/';
 
 export class Radio {
@@ -64,7 +62,7 @@ export class Radio {
     if (this.el) return this.el;
     const el = (this.el = new Audio());
     el.preload = 'auto';
-    el.volume = VOL;
+    el.volume = VOL_MENU;
     el.addEventListener('ended', () => this.step(1));
     el.addEventListener('error', () => {
       this.bad.add(TRACKS[this.idx].id);
@@ -85,6 +83,7 @@ export class Radio {
   _sync() {
     const el = this.el;
     if (!el) return;
+    el.volume = this.inRace ? VOL_RACE : VOL_MENU;
     const want = this.active && this.enabled && !this.userPaused && !this.menuPaused && !document.hidden;
     if (want && el.paused) el.play().catch(() => { /* el navegador lo bloqueó: espera a otro toque */ });
     if (!want && !el.paused) el.pause();

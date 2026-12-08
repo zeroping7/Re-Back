@@ -6,8 +6,4 @@ not-trash|trash1.91_v1ext.ogg
 punk-sound|In Game.wav
 purge|purge.wav
 fuzz-rock|Classic Fuzz Rock_1.mp3
-park-dreams|https://pixabay.com/music/punk-park-dreams-skater-punk-rock-238535/
-pop-punk|https://pixabay.com/music/punk-pop-punk-rock-179615/
-punk-rock|https://pixabay.com/music/punk-punk-rock-593060/
-grunge-rock|https://pixabay.com/music/rock-grunge-rock-203114/
-grunge-punk|https://pixabay.com/music/punk-grunge-punk-603103/
+# Pixabay bloquea las descargas automáticas: sus canciones se suben a mano a public/music/ (pop-punk, grunge-punk)
