@@ -129,3 +129,4 @@ Todo lo que el usuario ha pedido, en orden, y lo que se decidió. Las specs refl
 | 114 | Pack «Calle»: tercer coche, cupé GT 2+2 (preview «Cierzo», ruedas a ras de la aleta) subido al juego; precio y desbloqueo después | COC-32 ✅ |
 | 115 | Música sin derechos estilo Dover / Tony Hawk y una radio arriba en el centro para cambiar de canción o pausar | AUD-16, UX-36 ✅ |
 | 116 | Pack «Calle»: cuarto coche, compacto de 3 puertas (preview «Brisa», redondeado) subido al juego; desbloqueo después | COC-33 ✅ |
+| 116 | Quitar la música del juego y dejar solo la radio (se añadirán más canciones) | AUD-16 ✅, AUD-07/09 retiradas |

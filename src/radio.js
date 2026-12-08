@@ -1,5 +1,5 @@
-// AUD-16 / UX-36: radio de la carrera con canciones libres (OpenGameArt, CC0 / CC-BY).
-// Los archivos van en public/music/<id>.ogg. Si ninguno carga, se vuelve a la música procedimental.
+// AUD-16 / UX-36: radio con canciones libres (OpenGameArt, CC0 / CC-BY). Es la única música del juego:
+// suena en menús y en carrera; el mando solo se ve en carrera. Archivos en public/music/<id>.ogg.
 
 export const TRACKS = [
   { id: 'sin-alma', title: 'Sin Alma', author: 'Nix William Wilson', lic: 'CC-BY 3.0' },
@@ -15,13 +15,13 @@ const VOL = 0.55;
 const base = (import.meta.env?.BASE_URL || './') + 'music/';
 
 export class Radio {
-  constructor({ onFail } = {}) {
-    this.onFail = onFail;
+  constructor() {
     this.enabled = localStorage.getItem('reback.music') !== '0';
-    this.userPaused = localStorage.getItem('reback.radioPaused') === '1';
+    this.userPaused = false; // no se guarda: al volver a abrir el juego, suena
     this.idx = Number(localStorage.getItem('reback.radioIdx')) || 0;
     this.bad = new Set(); // canciones que no cargan
-    this.active = false; // estamos en carrera
+    this.active = false; // debe sonar (menús o carrera)
+    this.inRace = false; // mostrar el mando
     this.menuPaused = false; // pausa del juego
     this.el = null;
     this.ui = null;
@@ -45,6 +45,10 @@ export class Radio {
       else if (a === 'play') this.toggle();
     });
     this.ui = box;
+    // el navegador no deja sonar audio hasta el primer toque: reintenta en cada toque
+    addEventListener('pointerdown', () => this._sync(), true);
+    // con la app en segundo plano, callada (también en menús)
+    document.addEventListener('visibilitychange', () => this._sync());
     // comprobar de antemano qué canciones existen (si no hay ninguna, se usa la música procedimental)
     this.ready = Promise.all(TRACKS.map((t) => fetch(base + t.id + '.ogg', { method: 'HEAD' })
       .then((r) => { if (!r.ok || /html/.test(r.headers.get('content-type') || '')) this.bad.add(t.id); })
@@ -59,7 +63,7 @@ export class Radio {
     el.addEventListener('ended', () => this.step(1));
     el.addEventListener('error', () => {
       this.bad.add(TRACKS[this.idx].id);
-      if (!this.available) { this.stop(); this.onFail?.(); return; }
+      if (!this.available) { this.stop(); return; }
       this.step(1);
     });
     return el;
@@ -76,7 +80,7 @@ export class Radio {
   _sync() {
     const el = this.el;
     if (!el) return;
-    const want = this.active && this.enabled && !this.userPaused && !this.menuPaused;
+    const want = this.active && this.enabled && !this.userPaused && !this.menuPaused && !document.hidden;
     if (want && el.paused) el.play().catch(() => { /* el navegador lo bloqueó: espera a otro toque */ });
     if (!want && !el.paused) el.pause();
     this._paint();
@@ -88,18 +92,21 @@ export class Radio {
     this.ui.querySelector('b').textContent = t.title;
     this.ui.querySelector('small').textContent = t.author;
     this.ui.querySelector('[data-a="play"]').textContent = this.userPaused ? '▶' : '⏸';
-    this.ui.classList.toggle('hidden', !(this.active && this.enabled && this.available));
+    this.ui.classList.toggle('hidden', !(this.active && this.inRace && this.enabled && this.available));
   }
 
-  // al empezar la carrera; devuelve false si no hay canciones (usar música procedimental)
-  start() {
-    if (!this.available) return false;
-    this.active = true; this.menuPaused = false;
-    if (this.bad.has(TRACKS[this.idx].id)) { this.step(1); return true; }
+  _go(inRace) {
+    if (!this.available) return;
+    this.active = true; this.inRace = inRace; this.menuPaused = false;
+    if (this.bad.has(TRACKS[this.idx].id)) { this.step(1); return; }
     if (!this.el || !this.el.src) this._load();
     this._sync();
-    return true;
   }
+
+  // en carrera (con mando) y en menús (sin mando); la canción sigue sin cortarse al pasar de uno a otro
+  start() { this._go(true); }
+
+  menu() { this._go(false); }
 
   stop() { this.active = false; this._sync(); }
 
@@ -109,7 +116,6 @@ export class Radio {
 
   toggle() {
     this.userPaused = !this.userPaused;
-    localStorage.setItem('reback.radioPaused', this.userPaused ? '1' : '0');
     this._sync();
   }
 

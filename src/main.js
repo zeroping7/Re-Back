@@ -91,8 +91,7 @@ async function init() {
   const envMap = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
   const sfx = new Sfx();
-  let raceTheme = null; // AUD-16: si la radio falla, vuelve la música del circuito
-  const radio = new Radio({ onFail: () => { if (race) sfx.startMusic('race', raceTheme); } });
+  const radio = new Radio(); // AUD-16: única música del juego (menús y carrera)
   radio.mount(document.getElementById('hud'));
   document.querySelector('#opt-credits ul').innerHTML = RADIO_TRACKS.map((t) => `<li>«${t.title}» · ${t.author} · ${t.lic} · OpenGameArt.org</li>`).join('');
   const controls = new Controls();
@@ -554,8 +553,7 @@ async function init() {
       resize();
       $('loading').classList.add('hidden');
       $('hud').classList.remove('hidden');
-      raceTheme = cfg.battle ? 'batalla' : def.music || def.id;
-      if (radio.start()) sfx.stopMusic(); else sfx.startMusic('race', raceTheme);
+      radio.start();
       sfx.startAmbient(cfg.battle ? 'salon' : def.ambient || def.id);
     }, 30));
   }
@@ -631,8 +629,7 @@ async function init() {
     $('hud').classList.add('hidden');
     $('loading').classList.add('hidden');
     sfx.stopAmbient();
-    radio.stop();
-    sfx.startMusic('menu');
+    radio.menu();
     showScreen('m-main');
   }
   $('btn-quit').addEventListener('click', () => { if (mode !== 'cup' || confirm('¿Abandonar la copa? Perderás los puntos.')) quit(); });
@@ -728,8 +725,7 @@ async function init() {
     room.showPodium(table);
     room.setView('podium');
     sfx.stopAmbient();
-    radio.stop();
-    sfx.startMusic('menu');
+    radio.menu();
     sfx.play(place <= 3 ? 'cup' : 'pass');
     cup = null; mode = 'race';
     showScreen('m-podium');
@@ -742,7 +738,7 @@ async function init() {
     sfx.start();
     try { await document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }); } catch { /* nada */ }
     try { await window.screen.orientation?.lock?.('landscape'); } catch { /* nada */ }
-    sfx.startMusic('menu');
+    radio.menu();
     showScreen('m-main');
   };
   $('btn-start').addEventListener('click', begin);
@@ -821,7 +817,7 @@ async function init() {
     if (!params.get('car')) useDisc(disc);
     sfx.start();
     if (params.get('cup')) { mode = 'cup'; cup = { id: params.get('cup'), idx: +(params.get('cupIdx') || 0), table: {} }; }
-    if (params.get('screen')) { sfx.startMusic('menu'); showScreen(params.get('screen')); if (params.get('screen') === 'm-cups') buildCups(); if (params.get('screen') === 'm-setup') enter(disc, mode === 'solo' ? 'solo' : mode); }
+    if (params.get('screen')) { radio.menu(); showScreen(params.get('screen')); if (params.get('screen') === 'm-cups') buildCups(); if (params.get('screen') === 'm-setup') enter(disc, mode === 'solo' ? 'solo' : mode); }
     else startRace();
   }
 }
