@@ -154,6 +154,15 @@ export const CARS = [
     feel: { gf: 1.03, gr: 1.05, steerRate: 1.06, lowSteer: 1.05, wt: 1.05, po: 0.25, pitch: 0.95 }, // tracción delantera tranquila: noble y fácil de llevar
     stats: { vel: 3, acel: 3, manejo: 4 },
   },
+  {
+    id: 'siroco', pending: true, pack: 'calle', real: 'siroco', realScale: 0.6, realHub: -0.236, disc: ['race'], price: 0,
+    name: 'Siroco', desc: 'Berlina de rally 4x4: aletas anchas y alerón', color: '#c8102e', pattern: 'street', number: '',
+    clase: 'Calle', motor: 'Nitro', sound: ['n4', 0.9], mass: 9.0, rearBias: 55,
+    wheelR: 0.201, wheelX: 0.516, wheelZf: 0.792, wheelZr: -0.798,
+    mods: { engine: 1.12, maxSpeed: 1.03, grip: 1.06, steer: 1.04, susp: 0.95 },
+    feel: { gf: 1.02, gr: 1.0, steerRate: 1.05, wt: 1.15, po: 0.55, air: 1.15, pitch: 0.9, dirt: true }, // 4x4: entra cruzado, tira al salir y no se descompone en tierra ni charcos
+    stats: { vel: 4, acel: 4, manejo: 4 },
+  },
   // DCO-03: coches de Obstáculos (camiones lentos, ruedas grandes, mucha suspensión y agarre)
   {
     id: 'cabra', disc: ['obst'], starter: true, price: 1500, name: 'Cabra', desc: 'Tu primer trepador: sube por donde sea', color: '#c9a45c', style: 'jeep', number: '14', pattern: 'stripes', rimColor: '#3e2723',

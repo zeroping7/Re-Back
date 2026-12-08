@@ -131,3 +131,4 @@ Todo lo que el usuario ha pedido, en orden, y lo que se decidió. Las specs refl
 | 116 | Pack «Calle»: cuarto coche, compacto de 3 puertas (preview «Brisa», redondeado) subido al juego; desbloqueo después | COC-33 ✅ |
 | 116 | Quitar la música del juego y dejar solo la radio (se añadirán más canciones) | AUD-16 ✅, AUD-07/09 retiradas |
 | 117 | Añadir a la radio 5 canciones punk/grunge de Pixabay | AUD-16 |
+| 118 | Pack «Calle»: quinto coche, berlina de rally 4x4 (preview «Siroco», ruedas más hacia fuera) subida al juego | COC-34 ✅ |

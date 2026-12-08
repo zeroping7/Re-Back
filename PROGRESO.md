@@ -7,6 +7,7 @@ Stack: Three.js (low-poly) + Rapier (físicas) + Vite, empaquetado con Capacitor
 - **APK (última versión):** https://zeroping7.github.io/Re-Back/re-back.apk
   (alternativa: https://github.com/zeroping7/Re-Back/releases/latest)
 
+- 8-dic-2026: pack «Calle»: quinto coche, **Siroco**, berlina de rally 4x4 de 4 puertas con aletas anchas, toma en el capó y alerón (COC-34, `src/realcars/siroco.js`). Como los otros cuatro: precio y desbloqueo pendientes, solo con el enlace de pruebas (Garaje › Carrera).
 - 8-dic-2026: pack «Calle»: cuarto coche, **Brisa**, compacto de 3 puertas de formas redondeadas (COC-33, `src/realcars/brisa.js`). Igual que los otros tres: precio y desbloqueo pendientes, solo con el enlace de pruebas (Garaje › Carrera).
 - 8-dic-2026: **solo radio**: retirada la música procedimental (AUD-07/09); la radio suena también en menús (sin mando) y se calla en segundo plano. Para añadir canciones: línea en `tools/music/fuentes.txt` + entrada en `TRACKS` de `src/radio.js`.
 - 8-dic-2026: **radio en carrera** (AUD-16, UX-36): 7 canciones rock/punk/grunge libres de OpenGameArt (`public/music/`, bajadas con el workflow `music.yml` desde `tools/music/fuentes.txt`); mando arriba en el centro (⏮ ⏸ ⏭); créditos en Opciones › 📻 Música de la radio.
