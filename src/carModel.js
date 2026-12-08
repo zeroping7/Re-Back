@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { buildViento, vientoWheel, VIENTO } from './realcars/viento.js';
+import { buildChispa, chispaWheel, CHISPA } from './realcars/chispa.js';
 
 // Modelo de buggy RC 1:10 hecho por código.
 // Ejes: +Z adelante, +Y arriba, +X izquierda. Se anima la suspensión (trapecios, amortiguadores, palieres).
@@ -1137,7 +1138,7 @@ function plateMat(n) {
 // ---------- COC-30: coches realistas (pack «Calle») ----------
 // La carrocería se construye a escala real y se reduce con def.realScale; las ruedas son las del modelo real,
 // montadas en los anclajes de la física (pivote: dirección; hijo 0: giro), como las de los coches RC.
-const REAL = { viento: { build: buildViento, wheel: vientoWheel, dims: VIENTO } };
+const REAL = { viento: { build: buildViento, wheel: vientoWheel, dims: VIENTO }, chispa: { build: buildChispa, wheel: chispaWheel, dims: CHISPA } };
 function buildRealModel(def, color, WHEELS, CONN_Y, rim) {
   const R = REAL[def.real], k = def.realScale;
   const g = new THREE.Group();

@@ -127,6 +127,15 @@ export const CARS = [
     feel: { gf: 1.0, gr: 0.97, steerRate: 1.05, wt: 1.1, po: 0.7, pitch: 0.8 }, // tracción trasera viva pero noble
     stats: { vel: 4, acel: 3, manejo: 4 },
   },
+  {
+    id: 'chispa', pending: true, pack: 'calle', real: 'chispa', realScale: 0.6, realHub: -0.236, disc: ['race'], price: 0,
+    name: 'Chispa', desc: 'Hot hatch de tres puertas, ágil y nervioso', color: '#1d4fb8', pattern: 'street', number: '',
+    clase: 'Calle', motor: 'Nitro', sound: ['n2', 1.14], mass: 8.2, rearBias: 0,
+    wheelR: 0.203, wheelX: 0.474, wheelZf: 0.762, wheelZr: -0.768,
+    mods: { engine: 1.1, maxSpeed: 1.0, grip: 1.07, steer: 1.08, susp: 1.15 },
+    feel: { gf: 1.04, gr: 1.03, steerRate: 1.12, lowSteer: 1.08, wt: 1.15, po: 0.35, pitch: 0.9 }, // tracción delantera: entra rápido y suelta la trasera al levantar
+    stats: { vel: 3, acel: 4, manejo: 5 },
+  },
   // DCO-03: coches de Obstáculos (camiones lentos, ruedas grandes, mucha suspensión y agarre)
   {
     id: 'cabra', disc: ['obst'], starter: true, price: 1500, name: 'Cabra', desc: 'Tu primer trepador: sube por donde sea', color: '#c9a45c', style: 'jeep', number: '14', pattern: 'stripes', rimColor: '#3e2723',
