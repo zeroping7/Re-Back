@@ -21,7 +21,10 @@ jobs:
           grep -v '^#' tools/music/fuentes.txt | while IFS='|' read -r id file; do
             [ -z "$id" ] && continue
             [ -f "public/music/$id.ogg" ] && continue
-            url="https://opengameart.org/sites/default/files/$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$file")"
+            case "$file" in
+              https://*) url=$(curl -fsSL -A "Mozilla/5.0" "$file" | grep -oE '/sites/default/files/[^"]+\.(mp3|ogg|wav)' | head -1 | sed 's/ /%20/g; s|^|https://opengameart.org|') ;;
+              *) url="https://opengameart.org/sites/default/files/$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$file")" ;;
+            esac
             echo "== $id <- $url"
             if curl -fsSL -A "Mozilla/5.0" -o "tmp/$id.src" "$url"; then
               ffmpeg -nostdin -loglevel error -y -i "tmp/$id.src" -vn -ac 2 -ar 44100 -c:a libvorbis -q:a 3 "public/music/$id.ogg" && ls -la "public/music/$id.ogg"

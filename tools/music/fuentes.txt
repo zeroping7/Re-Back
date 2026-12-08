@@ -1,8 +1,8 @@
-# id|archivo en OpenGameArt (sites/default/files) — licencias y créditos en src/radio.js
+# id|archivo en OpenGameArt (sites/default/files) o página (https://…: se busca el audio en ella) — licencias y créditos en src/radio.js
 sin-alma|sin_alma_master.wav
 alt-rock|Mix a week week 4 and 5.mp3
 nightshade|nightshade.mp3
 not-trash|trash1.91_v1ext.ogg
 punk-sound|In Game.wav
 purge|purge.wav
-fuzz-rock|Classic Fuzz Rock.mp3
+fuzz-rock|https://opengameart.org/content/classic-fuzz-rock
