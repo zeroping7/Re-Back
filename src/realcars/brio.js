@@ -1,4 +1,4 @@
-// Pack «Calle» (coches realistas): hot hatch de 3 puertas «Chispa», diseño propio.
+// Pack «Calle» (coches realistas): hot hatch de 3 puertas «Brío», diseño propio.
 // Se construye a escala real (metros, +Z adelante, +Y arriba, +X izquierda, suelo en y = 0) y carModel.js lo escala al tamaño del juego.
 // Las ruedas las monta carModel.js (giran y dirigen); aquí solo la carrocería, el interior y las luces.
 import * as THREE from 'three';
@@ -501,7 +501,7 @@ function build(exhausts) {
 
 // Plantilla construida una vez (los rayos de las luces cuestan); cada coche la clona con su pintura
 let tpl = null;
-export function buildChispa(carPaint) {
+export function buildBrio(carPaint) {
   if (!tpl) {
     paint = new THREE.MeshPhysicalMaterial({ color: '#ffffff' });
     tailMat = new THREE.MeshStandardMaterial({ color: '#6a0000', emissive: '#d00000', emissiveIntensity: 0.9, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, side: THREE.DoubleSide });
@@ -519,5 +519,5 @@ export function buildChispa(carPaint) {
   });
   return { body, tailMat: myTail, revMat: myRev, exhausts: tpl.exhausts.map((e) => ({ pos: e.pos.clone(), dir: e.dir.clone() })) };
 }
-export const chispaWheel = wheel;
-export const CHISPA = { R: L.R, track: L.track, AF, AR };
+export const brioWheel = wheel;
+export const BRIO = { R: L.R, track: L.track, AF, AR };

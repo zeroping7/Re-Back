@@ -128,8 +128,8 @@ export const CARS = [
     stats: { vel: 4, acel: 3, manejo: 4 },
   },
   {
-    id: 'chispa', pending: true, pack: 'calle', real: 'chispa', realScale: 0.6, realHub: -0.236, disc: ['race'], price: 0,
-    name: 'Chispa', desc: 'Hot hatch de tres puertas, ágil y nervioso', color: '#1d4fb8', pattern: 'street', number: '',
+    id: 'brio', pending: true, pack: 'calle', real: 'brio', realScale: 0.6, realHub: -0.236, disc: ['race'], price: 0,
+    name: 'Brío', desc: 'Hot hatch de tres puertas, ágil y nervioso', color: '#1d4fb8', pattern: 'street', number: '',
     clase: 'Calle', motor: 'Nitro', sound: ['n2', 1.14], mass: 8.2, rearBias: 0,
     wheelR: 0.203, wheelX: 0.474, wheelZf: 0.762, wheelZr: -0.768,
     mods: { engine: 1.1, maxSpeed: 1.0, grip: 1.07, steer: 1.08, susp: 1.15 },

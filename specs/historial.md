@@ -125,3 +125,4 @@ Todo lo que el usuario ha pedido, en orden, y lo que se decidió. Las specs refl
 | 110 | Como experto en coches RC: que los coches de Carrera se sientan más reales, cada uno con su personalidad (rama `coches`, fusionada en main) | FIS-49, COC-29 ✅ |
 | 111 | Pack de coches realistas: primer coche (descapotable de diseño propio, preview «Viento») subido al juego; precio y desbloqueo se deciden cuando estén todos | COC-30 ✅ |
 | 112 | Pack «Calle»: segundo coche, hot hatch de 3 puertas (preview «Chispa») subido al juego; precio y desbloqueo después | COC-31 ✅ |
+| 113 | El hot hatch tapaba al buggy Chispa (mismo id): renombrarlo y conservar los dos | COC-31 ✅ (ahora «Brío») |
