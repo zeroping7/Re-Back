@@ -48,14 +48,31 @@ function build(B) {
 
   // ---------- Trazado ----------
   const card = groundTex('cardboard', [1, 1]);
+  // CIR-31: serpentina por cuatro pasillos (cajas → estanterías → neveras) y vuelta por el lateral.
   const circuit = buildCircuit(B, {
-    points: [[-60, 28], [-44, 22], [-28, 30], [-12, 22], [4, 30], [20, 22], [36, 30], [52, 22], [66, 28], [77, 18], [70, 6], [77, -6], [70, -20], [58, -28],
-      [44, -22], [30, -32], [14, -22], [-2, -32], [-18, -22], [-34, -32], [-50, -24], [-64, -31], [-77, -20], [-70, -6], [-78, 8], [-74, 22]],
-    start: [-52, 25],
+    points: [
+      // pasillo 1, junto a las cajas (hacia el este), con badén doble
+      [-62, 34], [-40, 33], [-15, 36], [10, 32], [35, 34], [54, 33],
+      // horquilla este 1 (charco en el vértice)
+      [66, 30], [71, 22], [66, 14],
+      // pasillo 2 (hacia el oeste): eslalon entre palés
+      [52, 11], [40, 8.5], [28, 13.5], [16, 8.5], [4, 13.5], [-8, 9], [-24, 11], [-36, 11],
+      // horquilla oeste alrededor de la cabecera de ofertas
+      [-48, 9], [-55, 0], [-48, -9],
+      // pasillo 3 (hacia el este): salto de cartón
+      [-36, -11], [-14, -11], [8, -11], [30, -12], [48, -11],
+      // horquilla este 2
+      [61, -14], [68, -22], [61, -30],
+      // pasillo 4, de las neveras (hacia el oeste): agua derramada
+      [46, -33], [22, -32], [-4, -34], [-30, -32], [-52, -33],
+      // curva al lateral y recta de vuelta con cuesta y túnel de cereales
+      [-68, -29], [-76, -16], [-76, 4], [-77, 20], [-72, 30],
+    ],
+    start: [-46, 33],
     width: 7,
     limits: [ROOM.x - 1, ROOM.z - 1],
-    hills: [{ frac: 0.62, len: 30, h: 1.6 }, { frac: 0.2, len: 34, h: 0.9, double: true }, { frac: 0.82, len: 22, h: 1.3 }],
-    ramps: [{ frac: 0.42, len: 9, h: 1.8 }],
+    hills: [{ at: [-76, 0], len: 30, h: 1.6 }, { at: [-15, 35], len: 30, h: 0.9, double: true }],
+    ramps: [{ at: [10, -11], len: 9, h: 1.8 }],
     hillMaterial: floorMat,
     rampMaterial: new THREE.MeshStandardMaterial({ map: card.map, normalMap: card.normalMap, roughness: 0.85 }),
     groundUV,
@@ -73,16 +90,15 @@ function build(B) {
   // charcos (frenan y salpican) y turbos
   const pud = makePuddles(B);
   anim.push(pud.update);
-  const curvy = (f0, f1) => { let best = circuit.at(f0), br = Infinity; for (let f = f0; f < f1; f += 0.005) { const i = circuit.at(f); const r = circuit.minRadius(i, 3, 3); if (r < br) { br = r; best = i; } } return samples[best].p; };
   const wetAt = [];
-  for (const [f0, f1] of [[0.33, 0.4], [0.86, 0.95]]) {
-    const p = curvy(f0, f1); wetAt.push(p);
-    zones.push(pud.at(circuit, [p.x, p.z]));
+  for (const xz of [[-16, -33], [70, 22]]) {
+    const p = circuit.sampleNear(xz[0], xz[1]).p; wetAt.push(p);
+    zones.push(pud.at(circuit, xz));
   }
   zones.push(...autoBoosts(B, circuit, 2, zones.map((z) => (z.from !== undefined ? [z.from, z.to] : [z.idx - 3, z.idx + 3]))));
   // pirámide de latas en la pista
   {
-    const s = samples[circuit.at(0.12)];
+    const s = circuit.sampleNear(32, 34);
     const canMat = new THREE.MeshStandardMaterial({ map: canTexture(), roughness: 0.3, metalness: 0.6 });
     for (let row = 0; row < 3; row++) for (let k = 0; k < 4 - row; k++) {
       const p = s.p.clone().addScaledVector(s.n, (k - (3 - row) / 2) * 1.5 + 1.2);
@@ -109,11 +125,13 @@ function build(B) {
       }
     }
   };
-  shelf(-45, 43, 0);
+  shelf(-58, 52, 22, 6, 12);
+  shelf(-40, 82, 0, 6, 12);
+  shelf(-58, 52, -22, 6, 12);
   // cabeceras con ofertas
-  for (const x of [-47.5, 45.5]) {
-    box(3, 6, 8, x, 3, 0, '#e53935');
-    for (let k = 0; k < 6; k++) box(1.2, 1.2, 1.2, x + (rnd() - 0.5), 6.6 + k * 0, -3 + k * 1.2, PRODUCT_COLORS[k], { solid: false });
+  for (const [x, z] of [[53.5, 22], [-41.5, 0], [53.5, -22]]) {
+    box(3, 6, 7, x, 3, z, '#e53935');
+    for (let k = 0; k < 5; k++) box(1.2, 1.2, 1.2, x + (rnd() - 0.5), 6.6, z - 2.4 + k * 1.2, PRODUCT_COLORS[k], { solid: false });
   }
 
   // ---------- Neveras al fondo ----------
@@ -159,7 +177,7 @@ function build(B) {
   for (const [x, z, ry] of [[78, 40, 0.6], [-78, -40, -0.3]]) { const p = spot(x, z, 5); if (p) cart(p[0], p[1], ry); }
   {
     const canMat = new THREE.MeshStandardMaterial({ map: canTexture(), roughness: 0.3, metalness: 0.6 });
-    const [bx, bz] = spot(-14, 9, 5) || [-14, 9];
+    const [bx, bz] = spot(-68, 42, 5) || [-68, 42];
     for (let row = 0; row < 4; row++) {
       for (let k = 0; k < 4 - row; k++) {
         cyl(0.9, 0.9, 2.2, bx + (k - (3 - row) / 2) * 1.9, 1.1 + row * 2.2, bz, canMat, { seg: 12, solid: false });

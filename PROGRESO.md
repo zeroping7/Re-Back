@@ -33,6 +33,10 @@ Stack: Three.js (low-poly) + Rapier (físicas) + Vite, empaquetado con Capacitor
 11. ~~Coches de Drift: subir la altura de los bajos (todos menos la Flecha)~~ ✅ (COC-26).
 12. saltos divertidos · mejorar circuito de batallas · inicio de sesión con Google (Firebase Auth). (Tarjetas de UI: ✅ hecho)
 
+### Supermercado rediseñado ✅ (CIR-31)
+Serpentina por 4 pasillos entre 3 estanterías (cajas → eslalon → salto → neveras) y vuelta por el lateral. Vuelta ≈52 s (antes ≈41 s).
+Pendiente: rediseñar el resto de circuitos (uno por sesión) y reconstruir el visor de circuitos.
+
 ### Aceite y bola de agua en cuestas ✅ (OBJ-21, OBJ-22)
 La mancha se posa sobre el suelo real (antes quedaba a altura 0, enterrada bajo la cuesta del salón).
 

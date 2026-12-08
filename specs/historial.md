@@ -119,3 +119,4 @@ Todo lo que el usuario ha pedido, en orden, y lo que se decidió. Las specs refl
 | 105 | Valores de fábrica del agarre: 1.15/1.2, rigidez 0.9/0.9, curva 5.5° / 0.4 / 5° | FIS-48 ✅ |
 | 106 | El salón al revés: una mesa impide pasar | CIR-30 ✅ |
 | 106 | Agarre delantero de fábrica a 1.2 | FIS-48 ✅ |
+| 107 | Rediseñar el circuito del supermercado (como diseñador de circuitos) | CIR-31 ✅ |
