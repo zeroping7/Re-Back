@@ -110,7 +110,9 @@ export class EngineVoice {
 // ---------- Motores con muestras (AUD-13) ----------
 // engines.bin: bucles μ-law de 8 sonidos base × 7 regímenes × (gas | sin gas). Ver tools/engines/make_engines.py
 export async function loadEngineBank(ctx) {
-  const bin = new Uint8Array(await (await fetch(enginesUrl)).arrayBuffer());
+  let bin = new Uint8Array(await (await fetch(enginesUrl)).arrayBuffer());
+  // web de pruebas de ramas: el banco va envuelto en un WAV (cabecera de 44 bytes) porque ahí no se sirven .bin
+  if (bin[0] === 0x52 && bin[1] === 0x49 && bin[2] === 0x46 && bin[3] === 0x46) bin = bin.subarray(44);
   const mu = enginesMeta.mu, lut = new Float32Array(256);
   for (let q = 0; q < 256; q++) { const y = (q / 255) * 2 - 1; lut[q] = Math.sign(y) * (Math.pow(1 + mu, Math.abs(y)) - 1) / mu; }
   const bank = {};
