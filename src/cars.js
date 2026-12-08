@@ -5,6 +5,7 @@ export const CARS = [
     clase: 'Aficionado', motor: 'Eléctrico', sound: ['e2', 1.12], mass: 7,
     wheelR: 0.28, wheelX: 0.58, wheelZf: 0.72, wheelZr: -0.7,
     mods: { engine: 1.22, maxSpeed: 0.94, grip: 0.97, steer: 1.12, susp: 1 },
+    feel: { gf: 0.98, gr: 0.95, steerRate: 1.1, wt: 1.0, po: 0.7, air: 1.3, wheelie: 0.25, roll: 0.85, pitch: 1.1 }, // buggy saltarín, nervioso en asfalto // COC-29
     stats: { vel: 2, acel: 5, manejo: 4 },
   },
   {
@@ -12,6 +13,7 @@ export const CARS = [
     clase: 'Semi-pro', motor: 'Eléctrico', sound: ['e1', 1.00], mass: 8, rearBias: 70,
     wheelR: 0.24, wheelX: 0.62, wheelZf: 0.78, wheelZr: -0.76,
     mods: { engine: 1.14, maxSpeed: 1.17, grip: 1.1, steer: 0.95, susp: 1.35 },
+    feel: { gf: 1.02, steerRate: 1.1, wt: 1.4, po: 0.6, drag: 1.4, aero: 1.8, pitch: 0.7 }, // precisa y estable; soltar gas en curva castiga // COC-29
     stats: { vel: 5, acel: 3, manejo: 3 },
     dk: { p: 0.94, s: 0.96 }, // DRI-17: potencia y giro en Drift (1 = el de siempre)
   },
@@ -20,6 +22,7 @@ export const CARS = [
     clase: 'Avanzado', motor: 'Nitro', sound: ['n3', 1.05], mass: 11, rearBias: 50,
     wheelR: 0.46, wheelX: 0.66, wheelZf: 0.74, wheelZr: -0.74,
     mods: { engine: 1.1, maxSpeed: 0.92, grip: 1.05, steer: 0.95, susp: 0.75 },
+    feel: { gf: 0.97, steerRate: 0.9, wt: 1.3, po: 0.6, roll: 0.5, wheelie: 1, air: 1.3, pitch: 0.7 }, // se inclina, caballitos, salta lejos // COC-29
     stats: { vel: 2, acel: 4, manejo: 3 },
   },
   {
@@ -27,6 +30,7 @@ export const CARS = [
     clase: 'Pro', motor: 'Nitro', sound: ['n4', 1.00], mass: 7.5, rearBias: 100,
     wheelR: 0.26, wheelX: 0.64, wheelZf: 0.9, wheelZr: -0.68,
     mods: { engine: 1.08, maxSpeed: 1.16, grip: 1.22, steer: 1.0, susp: 1.5 },
+    feel: { steerRate: 1.05, wt: 1.0, po: 0.5, aero: 3, lowSteer: 0.8, air: 0.6, pitch: 0.6 }, // se pega cuanto más corre; torpe en lento y en el aire // COC-29
     stats: { vel: 5, acel: 3, manejo: 5 },
   },
   {
@@ -34,6 +38,7 @@ export const CARS = [
     clase: 'Avanzado', motor: 'Nitro', sound: ['n1', 1.10], mass: 8.5, rearBias: 60,
     wheelR: 0.26, wheelX: 0.6, wheelZf: 0.74, wheelZr: -0.72,
     mods: { engine: 1.1, maxSpeed: 1.0, grip: 1.0, steer: 1.1, susp: 0.9 },
+    feel: { gf: 1.02, gr: 0.98, steerRate: 1.1, wt: 1.1, po: 0.6, air: 1.1, dirt: true }, // 4x4: entra cruzado y sale tirando // COC-29
     stats: { vel: 3, acel: 4, manejo: 4 },
   },
   {
@@ -41,6 +46,7 @@ export const CARS = [
     clase: 'Novato', motor: 'Eléctrico', sound: ['e3', 0.95], mass: 10,
     wheelR: 0.26, wheelX: 0.6, wheelZf: 0.7, wheelZr: -0.72,
     mods: { engine: 0.95, maxSpeed: 0.92, grip: 1.0, steer: 0.92, susp: 0.85 },
+    feel: { gf: 0.93, gr: 1.08, steerRate: 0.9, wt: 0.7, po: 0.3, air: 0.85 }, // noble: subvira y lo perdona todo // COC-29
     stats: { vel: 2, acel: 2, manejo: 2 },
   },
   {
@@ -48,6 +54,7 @@ export const CARS = [
     clase: 'Novato', motor: 'Eléctrico', sound: ['e3', 1.20], mass: 6.5,
     wheelR: 0.21, wheelX: 0.52, wheelZf: 0.56, wheelZr: -0.56,
     mods: { engine: 1.32, maxSpeed: 0.88, grip: 1.0, steer: 1.1, susp: 1 },
+    feel: { gf: 1.04, gr: 1.0, steerRate: 1.25, wt: 1.0, po: 0.5, pitch: 1.2 }, // gira cerrado, nerviosa a tope // COC-29
     stats: { vel: 1, acel: 4, manejo: 4 },
   },
   // COC-04: coches nuevos
@@ -56,6 +63,7 @@ export const CARS = [
     clase: 'Avanzado', motor: 'Eléctrico', sound: ['e4', 0.80], mass: 12.5, rearBias: 50,
     wheelR: 0.45, wheelX: 0.66, wheelZf: 0.76, wheelZr: -0.76,
     mods: { engine: 1.04, maxSpeed: 0.96, grip: 1.08, steer: 0.9, susp: 0.72 },
+    feel: { gf: 0.95, gr: 1.04, steerRate: 0.75, wt: 0.8, po: 0.4, roll: 0.75, air: 0.7 }, // pesada: cambia de dirección despacio // COC-29
     stats: { vel: 2, acel: 3, manejo: 3 },
   },
   // COC-05: coche secreto, se regala al conseguir todas las estrellas ocultas
@@ -64,6 +72,7 @@ export const CARS = [
     clase: 'Pro', motor: 'Nitro', sound: ['n4', 1.14], mass: 7.5, rearBias: 85,
     wheelR: 0.26, wheelX: 0.6, wheelZf: 0.76, wheelZr: -0.72,
     mods: { engine: 1.18, maxSpeed: 1.18, grip: 1.15, steer: 1.08, susp: 1.2 },
+    feel: { gf: 1.02, gr: 0.98, steerRate: 1.2, wt: 1.1, po: 0.6, aero: 1.6 }, // muy rápida, trasera viva // COC-29
     stats: { vel: 5, acel: 5, manejo: 5 },
   },
   // DCO-02: coches de Drift: turismos RC 1:10 de tracción trasera, kit ancho, caída negativa y ruedas duras

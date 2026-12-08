@@ -120,3 +120,4 @@ Todo lo que el usuario ha pedido, en orden, y lo que se decidió. Las specs refl
 | 106 | El salón al revés: una mesa impide pasar | CIR-30 ✅ |
 | 106 | Agarre delantero de fábrica a 1.2 | FIS-48 ✅ |
 | 107 | Rediseñar el circuito del supermercado (como diseñador de circuitos) | CIR-31 ✅ |
+| 108 | Como experto en coches RC: que los coches de Carrera se sientan más reales, cada uno con su personalidad (rama `coches`) | FIS-49, COC-29 ✅ |

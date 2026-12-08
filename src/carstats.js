@@ -4,7 +4,7 @@ import PERF from './carperf.js';
 
 // [valor que da 1, valor que da 5] por disciplina
 export const SCALES = {
-  race: { vel: [24, 33], acel: [0.90, 0.62], man: [33, 58] },   // punta (u/s) · 0→15 u/s (s) · aceleración lateral a medio volante (u/s²)
+  race: { vel: [24, 33], acel: [0.90, 0.62], man: [20, 52] },   // COC-29: escala rehecha · punta (u/s) · 0→15 u/s (s) · aceleración lateral a medio volante (u/s²)
   drift: { vel: [22, 28], acel: [0.92, 0.60], man: [1.8, 2.8] }, // punta · 0→15 u/s · guiñada 0,4 s tras girar el volante a 14 u/s (rad/s)
 };
 const lin = (x, [a, b]) => Math.max(1, Math.min(5, 1 + (4 * (x - a)) / (b - a)));

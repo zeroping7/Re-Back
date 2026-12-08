@@ -21,6 +21,13 @@ const SPIN_START = 40 / 57.3, ANTI_GAIN = 3, STRAIGHTEN = 0.5;
 const CRAWL_DECEL = 6, CRAWL_HOLD_V = 0.8; // CRW-28
 const contacts0 = (veh) => { for (let i = 0; i < 4; i++) if (veh.wheelIsInContact(i)) return true; return false; };
 const SLIDE = 0.5, SLIDE_GRIP = 0.08, ANTIROLL = 4.5; // FIS-40/41
+// FIS-49/COC-29: personalidad de conducción (solo Carrera y Batalla). Valores neutros; cada coche los cambia con `feel` en cars.js
+//   gf/gr: agarre delantero/trasero · steerRate: rapidez del volante · lowSteer: giro en lento · wt: reparto de peso
+//   po: sobreviraje con gas · drag: freno motor al soltar · roll: inclinación (menos antivuelco) · pitch: cabeceo
+//   wheelie: caballito al arrancar · air: control en el aire · aero: carga aerodinámica · dirt: va bien en tierra
+export const FEEL0 = { gf: 1, gr: 1, steerRate: 1, lowSteer: 1, wt: 1, po: 0.5, drag: 1, roll: 1, pitch: 1, wheelie: 0, air: 1, aero: 1, dirt: false };
+const PITCH_K = 0.06, WHEELIE_K = 14;
+const WT_GAIN = 0.35, WT_MAX = 0.2, PO_SIDE = 0.55, PO_GRIP = 0.08, DRAG_DECEL = 2.2;
 const MASS = 8; // masa de referencia: la potencia y el freno se escalan con la masa de cada coche
 
 const _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _q = new THREE.Quaternion(), _qi = new THREE.Quaternion();
@@ -56,6 +63,7 @@ export class Car {
     this.throttle = 0; this.braking = false; this.drifting = false; this.reversing = false;
     this.rpm = 0.04; // vueltas del motor nitro (0 ralentí … 1 tope), ver exhaust.js
     this.crawl = false; // CRW-01: física de crawler (Obstáculos)
+    this.feel = { ...FEEL0, ...def.feel }; this._pfwd = 0; this._lax = 0;
     this.antenna = { pitch: 0, roll: 0, vp: 0, vr: 0 };
     this.lastVel = new THREE.Vector3();
     this.speed = 0; this.fwdSpeed = 0; this.contacts = 4;
@@ -141,9 +149,11 @@ export class Car {
     // FIS-45: curva según % de velocidad punta. Base = giro de antes a media velocidad
     const vf = Math.abs(fwd) / Math.max(1, t.maxSpeed), cv = steerCurve(vf);
     const base = t.steerMax / (1 + 0.5 * t.maxSpeed * (t.steerFalloff || 0));
-    const target = THREE.MathUtils.clamp(input.steer + (Math.abs(fwd) > 3 ? pull : 0), -1, 1) * base * steerGain(cv.k, sens, vf);
+    const F = this.feel, rc = !this.driftMode && !this.crawl; // FIS-49: física RC solo en Carrera y Batalla
+    const lowK = rc ? 1 + (F.lowSteer - 1) * THREE.MathUtils.clamp(1 - vf / 0.5, 0, 1) : 1;
+    const target = THREE.MathUtils.clamp(input.steer + (Math.abs(fwd) > 3 ? pull : 0), -1, 1) * base * steerGain(cv.k, sens, vf) * lowK;
     const back = Math.abs(target) < Math.abs(this.steer); // volver hacia recto: siempre rápido
-    const ds = t.steerSpeed * sens * (back ? 1 : cv.r) * dt * (Math.sign(target - this.steer) !== Math.sign(this.steer) ? 1.6 : 1);
+    const ds = t.steerSpeed * (rc ? F.steerRate : 1) * sens * (back ? 1 : cv.r) * dt * (Math.sign(target - this.steer) !== Math.sign(this.steer) ? 1.6 : 1);
     this.steer += THREE.MathUtils.clamp(target - this.steer, -ds, ds);
     veh.setWheelSteering(0, this.steer);
     veh.setWheelSteering(1, this.steer);
@@ -166,6 +176,8 @@ export class Car {
       // motor eléctrico de RC (como Re-Volt): mucho par al arrancar que cae con la velocidad
       const k = Math.max(0, fwd) / maxSpeed;
       engine = power * thr * 1.25 * Math.max(0, 1 - Math.pow(k, 1.6));
+      // FIS-49: el nitro empuja menos al salir y más a medio régimen (el eléctrico tiene todo el par desde parado)
+      if (rc && this.def.motor === 'Nitro') engine = power * thr * 1.25 * (0.74 + 0.62 * Math.min(k, 1)) * Math.max(0, 1 - Math.pow(k, 2.1));
       if (fwd < -1) { brakeF = brakeR = t.brake / 4; engine *= 0.3; }
     }
     if (brk > 0) {
@@ -219,6 +231,17 @@ export class Car {
     }
     this.throttle = thr;
 
+    // FIS-49: freno motor al soltar el gas (como el freno de arrastre de un variador RC): carga el morro y aligera la trasera
+    if (rc && thr === 0 && brk === 0 && !boost && fwd > 3 && this.contacts > 2) {
+      const k = Math.min(DRAG_DECEL * F.drag * THREE.MathUtils.clamp((fwd - 3) / 8, 0, 1) * dt, fwd) * this.mass;
+      b.applyImpulse({ x: -this.forward.x * k, y: -this.forward.y * k, z: -this.forward.z * k }, true);
+    }
+    // FIS-49: reparto de peso según la aceleración longitudinal (frenar carga delante, acelerar carga detrás)
+    const axRaw = (fwd - this._pfwd) / dt; this._pfwd = fwd;
+    this._lax += (THREE.MathUtils.clamp(axRaw, -60, 60) - this._lax) * Math.min(1, dt * 10);
+    let wtk = rc && this.contacts > 2 && !this.drifting ? THREE.MathUtils.clamp((-this._lax / t.gravity) * WT_GAIN * F.wt, -WT_MAX, WT_MAX) : 0;
+    if (thr > 0) wtk = Math.min(wtk, 0); // con gas no se descarga la trasera (evita un bucle de cruzada en curva larga)
+    this.weightShift = wtk;
     // FIS-39: el agarre trasero del derrape entra y sale en ~0,3 s (antes era un interruptor)
     this._dk = THREE.MathUtils.clamp((this._dk || 0) + (this.drifting ? dt / 0.3 : -dt / 0.25), 0, 1);
     // FIS-40: ángulo de cruzada (morro vs. dirección real); por encima de 40° la trasera recupera agarre
@@ -230,8 +253,13 @@ export class Car {
     const rearK = (1 + (t.driftRear - 1) * this._dk) * (1 + anti * 0.9);
     // FIS-42: deslizamiento progresivo sin frenar: girando fuerte a velocidad, la trasera pierde algo de rigidez lateral y culea
     const lk = this.driftMode || this.crawl ? 0 : THREE.MathUtils.clamp(Math.abs(this.steer) / (t.steerMax * 0.55), 0, 1) * THREE.MathUtils.clamp((speed - 6) / 14, 0, 1) * (1 - anti);
-    const sideR = t.sideRear * (1 - SLIDE * lk), slipR = 1 - SLIDE_GRIP * lk;
     const rear = t.rearBias / 100;
+    // FIS-49: con gas en curva, la trasera de un tracción trasera desliza un poco; un 4x4 tira del morro y sale recto
+    const pk = rc ? thr * THREE.MathUtils.clamp(Math.abs(this.steer) / (t.steerMax * 0.45), 0, 1) * THREE.MathUtils.clamp((speed - 4) / 10, 0, 1) * F.po * (1 - anti) : 0;
+    const rwd = THREE.MathUtils.clamp((rear - 0.5) / 0.5, 0, 1), fwdD = 1 - rear;
+    const sideR = t.sideRear * (1 - SLIDE * lk) * (1 - PO_SIDE * pk * rwd) * (1 - wtk) * (rc ? F.gr : 1);
+    const slipR = (1 - SLIDE_GRIP * lk) * (1 - PO_GRIP * pk * rwd) * (1 - wtk) * (rc ? F.gr : 1);
+    const frontK = (1 + wtk) * (1 - 0.25 * pk * fwdD) * (rc ? F.gf : 1);
     // FIS-48: curva del neumático: agarra más hasta el ángulo de máximo agarre y, si te pasas, pierde agarre y desliza
     const curve = !this.driftMode && !this.crawl && t.tireDrop > 0 && speed > 3;
     const tf = this._tf || (this._tf = [1, 1, 1, 1]);
@@ -249,10 +277,11 @@ export class Car {
       // DRI-15: en drift las fuerzas de los neumáticos las pone driftPhysics.js; Rapier solo hace la suspensión
       veh.setWheelEngineForce(i, this.driftMode ? 0 : ((engine * (front ? 1 - rear : rear)) / 2) * this.massK);
       veh.setWheelBrake(i, this.driftMode ? 0 : (front ? brakeF : brakeR) * this.massK);
-      veh.setWheelSideFrictionStiffness(i, this.driftMode ? 0 : (front ? t.sideFront : sideR) * f);
+      veh.setWheelSideFrictionStiffness(i, this.driftMode ? 0 : (front ? t.sideFront * frontK : sideR) * f);
       // aceite: casi sin agarre · zona de derrape: agarre reducido pero controlable
-      const oil = fx.oil > 0 ? 0.22 : fx.slide > 0 ? (front ? 0.88 : 0.74) : fx.sand > 0 ? 0.8 : 1;
-      veh.setWheelFrictionSlip(i, (front ? t.gripFront : t.gripRear * rearK * slipR) * oil * f);
+      const dirt = rc && F.dirt; // COC-29: el Rally pierde menos en tierra y zonas resbaladizas
+      const oil = fx.oil > 0 ? 0.22 : fx.slide > 0 ? (front ? (dirt ? 0.95 : 0.88) : (dirt ? 0.85 : 0.74)) : fx.sand > 0 ? (dirt ? 0.92 : 0.8) : 1;
+      veh.setWheelFrictionSlip(i, (front ? t.gripFront * frontK : t.gripRear * rearK * slipR) * oil * f);
     }
 
     veh.updateVehicle(dt, undefined, WHEEL_RAY_GROUPS);
@@ -310,16 +339,24 @@ export class Car {
     }
     if (contacts > 0) {
       // carga aerodinámica
-      const down = t.downforce * speed * speed / 10 * m * dt;
+      const down = t.downforce * (rc ? F.aero : 1) * speed * speed / 10 * m * dt;
       b.applyImpulse({ x: -this.up.x * down, y: -this.up.y * down, z: -this.up.z * down }, true);
+    }
+    if (rc && contacts > 2) {
+      // FIS-49: el chasis cabecea con el reparto de peso (agacha la cola al pisar, clava el morro al frenar);
+      // los coches altos levantan el morro al arrancar (caballito, COC-29)
+      const wh = thr > 0 && !boost ? F.wheelie * thr * THREE.MathUtils.clamp(1 - fwd / 9, 0, 1) : 0;
+      const p = (this._lax * PITCH_K * F.pitch + wh * WHEELIE_K) * m * dt;
+      const rgt = _v2.set(-1, 0, 0).applyQuaternion(_q); // como en el aire: + = morro arriba
+      b.applyTorqueImpulse({ x: rgt.x * p, y: rgt.y * p, z: rgt.z * p }, true);
     }
     if (contacts > 0 && !this.loopZone) {
       // estabilizador anti-vuelco suave
-      _v.crossVectors(this.up, UP).multiplyScalar((this.crawl ? 3 : this.driftMode ? 7 : ANTIROLL) * m * dt * (contacts / 4)); // crawler: antivuelco suave, puede volcar de lado
+      _v.crossVectors(this.up, UP).multiplyScalar((this.crawl ? 3 : this.driftMode ? 7 : ANTIROLL * F.roll) * m * dt * (contacts / 4)); // crawler: antivuelco suave, puede volcar de lado
       b.applyTorqueImpulse({ x: _v.x, y: _v.y, z: _v.z }, true);
     } else {
       // control en el aire: cabeceo con gas/freno, giro con dirección
-      const ac = t.airControl * dt * this.massK;
+      const ac = t.airControl * (rc ? F.air : 1) * dt * this.massK;
       const right = _v.set(-1, 0, 0).applyQuaternion(_q);
       const pitch = (input.throttle - input.brake) * ac * 0.6;
       const yaw = input.steer * ac * 0.5;
