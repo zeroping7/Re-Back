@@ -7,6 +7,7 @@ Stack: Three.js (low-poly) + Rapier (físicas) + Vite, empaquetado con Capacitor
 - **APK (última versión):** https://zeroping7.github.io/Re-Back/re-back.apk
   (alternativa: https://github.com/zeroping7/Re-Back/releases/latest)
 
+- 8-dic-2026: **radio en carrera** (AUD-16, UX-36): 7 canciones rock/punk/grunge libres de OpenGameArt (`public/music/`, bajadas con el workflow `music.yml` desde `tools/music/fuentes.txt`); mando arriba en el centro (⏮ ⏸ ⏭); créditos en Opciones › 📻 Música de la radio.
 - 8-dic-2026: pack «Calle»: tercer coche, **Cierzo**, cupé GT 2+2 de motor delantero y techo fastback (COC-32, `src/realcars/cierzo.js`). Igual que Viento y Brío: precio y desbloqueo pendientes, solo con el enlace de pruebas (Garaje › Carrera).
 - 8-dic-2026: pack «Calle»: segundo coche, **Brío**, hot hatch de 3 puertas de tracción delantera (COC-31, `src/realcars/brio.js`; en la preview se llamaba «Chispa», pero ese nombre es del buggy inicial). Igual que Viento: precio y desbloqueo pendientes, solo con el enlace de pruebas (Garaje › Carrera).
 - 8-dic-2026: **pack «Calle» (coches realistas)**, primer coche: **Viento**, descapotable de diseño propio (COC-30, `src/realcars/viento.js`). Precio y desbloqueo pendientes: de momento solo sale con el enlace de pruebas (Garaje › Carrera). Guía para crear los siguientes en el doc del Proyecto `claude/coches-realistas/guia.md`.
