@@ -136,6 +136,15 @@ export const CARS = [
     feel: { gf: 1.04, gr: 1.03, steerRate: 1.12, lowSteer: 1.08, wt: 1.15, po: 0.35, pitch: 0.9 }, // tracción delantera: entra rápido y suelta la trasera al levantar
     stats: { vel: 3, acel: 4, manejo: 5 },
   },
+  {
+    id: 'cierzo', pending: true, pack: 'calle', real: 'cierzo', realScale: 0.6, realHub: -0.236, disc: ['race'], price: 0,
+    name: 'Cierzo', desc: 'Cupé GT 2+2 de motor delantero: rápido y aplomado', color: '#1d3557', pattern: 'street', number: '',
+    clase: 'Calle', motor: 'Nitro', sound: ['n3', 0.92], mass: 9.2, rearBias: 100,
+    wheelR: 0.207, wheelX: 0.494, wheelZf: 0.852, wheelZr: -0.768,
+    mods: { engine: 1.14, maxSpeed: 1.1, grip: 1.02, steer: 0.94, susp: 1.25 },
+    feel: { gf: 0.98, gr: 1.0, steerRate: 0.95, wt: 1.0, po: 0.6, pitch: 0.75, aero: 1.1 }, // gran turismo: estable a alta velocidad, trasera que se deja llevar con gas
+    stats: { vel: 5, acel: 3, manejo: 3 },
+  },
   // DCO-03: coches de Obstáculos (camiones lentos, ruedas grandes, mucha suspensión y agarre)
   {
     id: 'cabra', disc: ['obst'], starter: true, price: 1500, name: 'Cabra', desc: 'Tu primer trepador: sube por donde sea', color: '#c9a45c', style: 'jeep', number: '14', pattern: 'stripes', rimColor: '#3e2723',

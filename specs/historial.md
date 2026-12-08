@@ -126,3 +126,4 @@ Todo lo que el usuario ha pedido, en orden, y lo que se decidió. Las specs refl
 | 111 | Pack de coches realistas: primer coche (descapotable de diseño propio, preview «Viento») subido al juego; precio y desbloqueo se deciden cuando estén todos | COC-30 ✅ |
 | 112 | Pack «Calle»: segundo coche, hot hatch de 3 puertas (preview «Chispa») subido al juego; precio y desbloqueo después | COC-31 ✅ |
 | 113 | El hot hatch tapaba al buggy Chispa (mismo id): renombrarlo y conservar los dos | COC-31 ✅ (ahora «Brío») |
+| 114 | Pack «Calle»: tercer coche, cupé GT 2+2 (preview «Cierzo», ruedas a ras de la aleta) subido al juego; precio y desbloqueo después | COC-32 ✅ |
