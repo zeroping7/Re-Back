@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { groundTex, surfaceTex, labelTexture } from '../textures.js';
-import { buildCircuit, startArch, room, mat, trackPatch, chevronTexture } from './common.js';
+import { buildCircuit, startArch, room, mat, trackPatch, chevronTexture , autoBoosts } from './common.js';
 
 // Circuito 4: "Museo de noche" (CIR-20). Mármol pulido, vitrinas, columnas y un dinosaurio gigante.
 const ROOM = { x: 74, z: 50, h: 44 };
@@ -48,13 +48,12 @@ function build(B) {
   // ---------- Trazado ----------
   const carpet = new THREE.MeshStandardMaterial({ color: '#8b1e2d', roughness: 0.9 });
   const circuit = buildCircuit(B, {
-    points: [[-50, 36], [-20, 38], [10, 37], [38, 38], [56, 30], [62, 14], [54, 2], [40, 4], [30, 14], [16, 18], [4, 10], [8, -4], [24, -10], [44, -14],
-      [58, -24], [54, -38], [34, -40], [12, -36], [-6, -40], [-26, -38], [-40, -28], [-36, -14], [-20, -10], [-14, 4], [-28, 14], [-46, 8], [-60, 12], [-62, 26]],
-    start: [-36, 37],
+    points: [[-50, 38], [-10, 38], [30, 38], [54, 38], [61, 32], [62, 22], [60, 13], [54, 8], [40, 8], [30, 8], [25, 3], [24, -6], [25, -15], [30, -20], [45, -20], [55, -21], [61, -27], [60, -34], [54, -38], [30, -39], [0, -38], [-30, -39], [-54, -38], [-60, -33], [-61, -24], [-60, -15], [-54, -10], [-35, -10], [-25, -9], [-20, -4], [-20, 6], [-25, 13], [-35, 14], [-54, 14], [-61, 18], [-62, 26], [-59, 34]],
+    start: [-36, 38],
     width: 7,
     limits: [ROOM.x - 1, ROOM.z - 1],
-    hills: [{ frac: 0.3, len: 26, h: 1.3 }, { frac: 0.7, len: 36, h: 1.0, double: true }],
-    ramps: [{ frac: 0.52, len: 9, h: 1.9 }],
+    hills: [{ at: [0, -38], len: 30, h: 1.2, double: true }, { at: [62, 20], len: 22, h: 1.3 }],
+    ramps: [{ at: [-42, 14], len: 9, h: 1.9 }],
     hillMaterial: floorMat,
     rampMaterial: floorMat,
     groundUV,
@@ -68,11 +67,11 @@ function build(B) {
   const zones = [];
   const wax = surfaceTex('wax', [1, 3]);
   // cera fija (colocada con el visor de circuitos)
-  for (const [at, len] of [[[-16, 7], 19], [[7, -3], 18]]) {
+  for (const [at, len] of [[[24, -4], 19], [[-20, 2], 18]]) {
     zones.push(trackPatch(B, circuit, at, len, 'slide', { ...wax, color: '#f2b65c', opacity: 1, roughness: 1, metalness: 0.1, surface: 'wax', envMapIntensity: 0.8, specularIntensity: 0.35 }));
   }
-  // turbos fijos (colocados con el visor de circuitos)
-  for (const at of [[-53, 35], [51, -40]]) zones.push(trackPatch(B, circuit, at, 5, 'boost', { map: chevronTexture(), emissive: '#ffffff', opacity: 0.95 }));
+  // turbos a la entrada de las rectas (CIR-32)
+  zones.push(...autoBoosts(B, circuit, 2, zones.map((z) => (z.from !== undefined ? [z.from, z.to] : [z.idx - 3, z.idx + 3]))));
   startArch(B, circuit, { color: '#5c6bc0', text: 'NOCHE EN EL MUSEO' });
 
   // ---------- Dinosaurio (esqueleto low-poly) en el centro ----------

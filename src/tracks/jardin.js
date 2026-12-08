@@ -67,13 +67,12 @@ function build(B) {
   const dirt = groundTex('dirt', [1, 1]);
   const dirtMat = new THREE.MeshStandardMaterial({ map: dirt.map, normalMap: dirt.normalMap, roughness: 1 });
   const circuit = buildCircuit(B, {
-    points: [[-60, 52], [-36, 58], [-10, 50], [10, 58], [34, 52], [56, 60], [78, 50], [84, 32], [72, 20], [80, 4], [66, -8], [52, 2], [38, -8], [46, -24], [64, -30],
-      [76, -44], [60, -58], [36, -52], [14, -58], [-6, -44], [0, -28], [-16, -18], [-34, -26], [-42, -44], [-62, -54], [-80, -42], [-84, -20], [-70, -6], [-56, 6], [-68, 20], [-82, 34], [-76, 48]],
-    start: [-50, 55],
+    points: [[-70, 58], [-40, 60], [-10, 60], [20, 58], [45, 55], [70, 50], [84, 34], [86, 14], [76, -2], [60, -6], [52, 6], [38, 14], [24, 6], [26, -10], [40, -20], [62, -24], [80, -36], [82, -52], [66, -62], [40, -62], [10, -60], [-20, -62], [-48, -60], [-72, -56], [-86, -40], [-84, -20], [-70, -8], [-56, 2], [-62, 16], [-80, 24], [-88, 40], [-82, 54]],
+    start: [-60, 59],
     width: 7,
     limits: [AREA.x - 2, AREA.z - 2],
-    hills: [{ frac: 0.33, len: 44, h: 1.4, double: true }, { frac: 0.58, len: 24, h: 1.8 }, { frac: 0.16, len: 24, h: 1.4 }, { frac: 0.8, len: 26, h: 1.6 }],
-    ramps: [{ frac: 0.06, len: 10, h: 2.0 }],
+    hills: [{ at: [20, 58], len: 40, h: 1.2, double: true }, { at: [38, 13], len: 24, h: 1.8 }, { at: [-60, 9], len: 26, h: 1.6 }],
+    ramps: [{ at: [-32, -61], len: 10, h: 2.0 }],
     hillMaterial: dirtMat,
     rampMaterial: dirtMat, // tierra, como la cinta que va encima (antes se veía madera o parpadeaba contra la tierra)
     barrier: { colors: ['#8d6e63', '#795548', '#a1887f', '#6d4c41'], thick: 0.6, round: true, roughness: 0.9 },
@@ -127,6 +126,8 @@ function build(B) {
     anim.push(pud.update);
     zones.push(pud.atIdx(circuit, circuit.straightest(0.4, 0.46, 3, 3, circuit.elev.map((e) => [e.i0, e.i1])), 0.6));
   }
+
+  zones.push(...autoBoosts(B, circuit, 2, zones.map((z) => (z.from !== undefined ? [z.from, z.to] : [z.idx - 3, z.idx + 3]))));
 
   // ---------- Árboles, rocas, flores ----------
   const trunkM = mat('#6d4c41'), leafA = mat('#3e8e41'), leafB = mat('#5aa832'), rockM = mat('#9e9e9e');

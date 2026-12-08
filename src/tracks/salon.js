@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { rugTexture, wallpaperTexture, canTexture, groundTex } from '../textures.js';
-import { buildCircuit, mat, BARRIER_GROUPS, trackPatch, chevronTexture } from './common.js';
+import { buildCircuit, mat, BARRIER_GROUPS, trackPatch, chevronTexture , autoBoosts } from './common.js';
 
 // Circuito 1: "El salón". Escala de juguete: 1 unidad ≈ 22 cm.
 const ROOM = { x: 64, z: 46, h: 34 };
@@ -108,8 +108,8 @@ function build(B) {
   // punto relativo a la pista: avance y desplazamiento lateral (fracción del ancho)
   const onTrack = (x, z, along = 0, lat = 0) => { const s = circuit.sampleNear(x, z); return s.p.clone().addScaledVector(s.t, along).addScaledVector(s.n, lat * circuit.width / 2); };
   const zones = [];
-  // turbos fijos (colocados con el visor de circuitos)
-  for (const at of [[39, -37], [6, 14], [-3, 39]]) zones.push(trackPatch(B, circuit, at, 5, 'boost', { map: chevronTexture(), emissive: '#ffffff', opacity: 0.95 }));
+  // turbos a la entrada de las rectas (CIR-32)
+  zones.push(...autoBoosts(B, circuit, 3, zones.map((z) => (z.from !== undefined ? [z.from, z.to] : [z.idx - 3, z.idx + 3])), { straightR: 24 }));
   // bolos para derribar
   {
     const s = samples[circuit.at(0.27)];

@@ -386,22 +386,37 @@ function cyclicIn(i, a, b, N) {
   return ((i - a) % N + N) % N <= n;
 }
 
-// Placas de turbo en las rectas más largas (lejos de curvas, rampas y salida)
-export function autoBoosts(B, circuit, count = 2, used = []) {
-  const N = circuit.N, zones = [];
-  const avoid = [...circuit.elev.map((e) => [e.i0, e.i1]), [N - 8, 8], ...used];
+// Placas de turbo a la entrada de las rectas más largas (CIR-32): se recorre la vuelta en el sentido de juego
+// (al revés las muestras ya están invertidas, así que cada sentido tiene sus turbos en su propia entrada de recta).
+// La placa va unas muestras después del final de la curva y con recta larga por delante; nunca en rampas, lomas
+// cortas, charcos ni encima de la salida.
+export function autoBoosts(B, circuit, count = 2, used = [], { straightR = 30, lead = 5, ahead = 16 } = {}) {
+  const N = circuit.N, S = circuit.samples, zones = [];
+  // las cuestas largas y suaves no cuentan (en el salón ocupan media vuelta); rampas y lomas cortas sí
+  const avoid = [...circuit.elev.filter((e) => e.kind !== 'hill' || (e.def.len ?? 0) < 60).map((e) => [e.i0, e.i1]), ...used];
+  const blocked = (i) => avoid.some(([a, b]) => cyclicIn(i, a, b, N));
+  const ok = (i) => S[i].radius >= straightR && !blocked(i);
+  // tramos rectos seguidos (cíclicos)
+  let first = 0; while (first < N && ok(first)) first++;
+  if (first >= N) first = 0;
+  const runs = [];
+  for (let k = 0, run = null; k <= N; k++) {
+    const i = (first + k) % N;
+    if (k < N && ok(i)) { if (!run) run = { start: i, len: 0 }; run.len++; } else if (run) { runs.push(run); run = null; }
+  }
   const tex = chevronTexture();
-  for (let n = 0; n < count; n++) {
-    let best = -1, br = 0;
-    for (let i = 0; i < N; i++) {
-      if (avoid.some(([a, b]) => cyclicIn(i, a - 10, b + 4, N))) continue;
-      const r = circuit.minRadius(i, 6, 14);
-      if (r > br) { br = r; best = i; }
-    }
-    if (best < 0 || br < 26) break;
-    const s = circuit.samples[best];
+  const placed = [];
+  // primero rectas largas; si no hay bastantes, se acepta algo menos de recta por delante
+  const cands = [ahead, Math.round(ahead * 0.65)].flatMap((a) => runs.filter((r) => r.len >= lead + 3 + a).sort((x, y) => y.len - x.len));
+  for (const r of cands) {
+    if (placed.length >= count) break;
+    let i = (r.start + lead + 1) % N;
+    // no encima de la salida: si la recta sigue, justo después de la parrilla
+    if (Math.min(i, N - i) < 10) { if ((10 - r.start + N) % N < r.len - Math.round(ahead * 0.65)) i = 10; else continue; }
+    if (placed.some((j) => Math.min(Math.abs(i - j), N - Math.abs(i - j)) < N / 6)) continue;
+    placed.push(i);
+    const s = S[i];
     zones.push(trackPatch(B, circuit, [s.p.x, s.p.z], 5, 'boost', { map: tex, emissive: '#ffffff', opacity: 0.95 }));
-    avoid.push([best - Math.round(N / 5), best + Math.round(N / 5)]);
   }
   return zones;
 }

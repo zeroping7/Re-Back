@@ -25,7 +25,7 @@
 |---|---|---|---|---|---|
 | salon | **El salón** | ≈930 u | rampa-libro, túnel bajo la mesa, 3 cuestas, suelo encerado, tren de juguete, gato, robot, globos | bolos | ✅ |
 | super | **Supermercado** | ≈1255 u | serpentina por 4 pasillos (cajas, eslalon, salto de cartón, neveras) con 4 horquillas y vuelta por el lateral con cuesta y túnel de cereales; charco en la horquilla este y agua de las neveras | latas | ✅ |
-| jardin | **El jardín** | ≈1330 u | rampa de tablones, 4 montículos, barro, charco, estanque, aspersor, mariposas, molinillo, rana | balón de playa | ✅ |
+| jardin | **Jardín** | ≈1360 u | recta de meta larga con badén doble, curvón rápido por la valla, zona técnica entre parterres con cambio de rasante ciego, recta trasera con salto, eses de vuelta por el oeste | balón de playa | ✅ |
 
 ## Circuitos nuevos (petición 15)
 
@@ -42,6 +42,7 @@
 | CIR-27 | **Bordes sin escalones en curvas cerradas**: cada tramo del borde se parte en trozos de ≤ ~5° (mismo color); así por el interior de una curva no hay bloques girados 30° entre sí | ✅ |
 | CIR-29 | **Superficies que se ven desde la cámara de juego** (circuitos de Carrera): los charcos del jardín y del muelle van a lo largo de la pista y dentro de los bordes (antes iban atravesados y se salían), con orilla mojada; agua, fregado y cera usan reflejo rasante reducido (`specularIntensity`) para que el entorno no los blanquee; fregado con charcos azules de borde marcado; cera más opaca y en el museo con tono ámbar. Prueba: `node tests/zoneview.mjs` (también `VARIANTS=mirror,rev`) | ✅ |
 | CIR-31 | **Supermercado rediseñado**: tres estanterías forman cuatro pasillos que se recorren en serpentina (pasillo de cajas con badén doble y latas, horquilla con charco, eslalon, horquilla en la cabecera de ofertas, salto de cartón, horquilla, pasillo de neveras con agua) y vuelta por el lateral con cuesta. Prueba: `node tests/racesim.mjs super 3 2` (también `:rev` y `:mirror`) y `node tests/overlap.mjs super` | ✅ |
+| CIR-32 | **Rediseño del resto de circuitos y turbos en la entrada de recta**: Jardín, Museo, Muelle y Parque (Carrera) y La cocina encerada y El garaje (Drift) con trazado nuevo. Turbos (`autoBoosts`) en todos los de Carrera (también el salón): se colocan unas muestras después del final de una curva, con recta larga por delante y nunca en rampas, lomas cortas, charcos ni sobre la salida; al revés se recalculan en su propia entrada de recta. Prueba: `node tests/racesim.mjs <circuito> 3 2` (y `:rev`), `node tests/overlap.mjs <circuito>` | ✅ |
 | CIR-30 | **Decorado en el mismo sitio al revés**: si `straightest` no encuentra tramo válido (todo cae en cuestas o rampas) usa la fracción inicial en los dos sentidos. Antes, en El salón al revés la mesa-túnel caía a media cuesta y el coche no cabía debajo. Prueba: `node tests/samespot.mjs salon salon:rev` (misma posición) y `node tests/racesim.mjs salon:rev 3 2` | ✅ |
 
 ## Ideas futuras

@@ -35,7 +35,9 @@ Stack: Three.js (low-poly) + Rapier (físicas) + Vite, empaquetado con Capacitor
 
 ### Supermercado rediseñado ✅ (CIR-31)
 Serpentina por 4 pasillos entre 3 estanterías (cajas → eslalon → salto → neveras) y vuelta por el lateral. Vuelta ≈52 s (antes ≈41 s).
-Pendiente: rediseñar el resto de circuitos (uno por sesión) y reconstruir el visor de circuitos.
+### Resto de circuitos rediseñados ✅ (CIR-32)
+Jardín, Museo, Muelle, Parque, La cocina encerada y El garaje con trazado nuevo; turbos automáticos a la entrada de recta en todos los de Carrera (también el salón) y en los dos sentidos.
+Pendiente: reconstruir y republicar el visor de circuitos; calibrar medallas de Drift con pruebas reales.
 
 ### Aceite y bola de agua en cuestas ✅ (OBJ-21, OBJ-22)
 La mancha se posa sobre el suelo real (antes quedaba a altura 0, enterrada bajo la cuesta del salón).

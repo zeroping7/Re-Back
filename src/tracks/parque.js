@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { groundTex, surfaceTex } from '../textures.js';
-import { buildCircuit, startArch, trackRibbon, mat, BARRIER_GROUPS, trackPatch, chevronTexture } from './common.js';
+import { buildCircuit, startArch, trackRibbon, mat, BARRIER_GROUPS, trackPatch, chevronTexture , autoBoosts } from './common.js';
 
 // Circuito 6: "Parque infantil" (CIR-22). Caucho de colores, areneros, tobogán-rampa, columpios y balancín.
 const AREA = { x: 84, z: 56 };
@@ -58,13 +58,12 @@ function build(B) {
   const rubberMat = new THREE.MeshStandardMaterial({ map: rb.map, normalMap: rb.normalMap, roughness: 0.92 });
   const slideMat = new THREE.MeshStandardMaterial({ color: '#ff7043', roughness: 0.25, metalness: 0.05 });
   const circuit = buildCircuit(B, {
-    points: [[-62, 38], [-36, 42], [-12, 36], [8, 42], [32, 40], [56, 44], [70, 30], [64, 14], [48, 16], [36, 4], [44, -10], [62, -14], [68, -30], [54, -44],
-      [30, -40], [10, -30], [-4, -42], [-24, -44], [-40, -34], [-34, -18], [-16, -12], [-12, 4], [-28, 14], [-46, 8], [-58, -6], [-72, 0], [-72, 22]],
-    start: [-50, 40],
+    points: [[-60, 42], [-30, 44], [0, 40], [24, 44], [48, 40], [66, 30], [70, 10], [62, -6], [46, -10], [34, -2], [22, 10], [6, 14], [-10, 8], [-14, -6], [-4, -18], [14, -22], [34, -26], [56, -30], [68, -40], [58, -49], [34, -48], [10, -48], [-14, -50], [-40, -46], [-58, -36], [-56, -20], [-48, -8], [-40, 4], [-48, 16], [-64, 18], [-74, 30], [-70, 40]],
+    start: [-50, 43],
     width: 7,
     limits: [AREA.x - 2, AREA.z - 2],
-    hills: [{ frac: 0.4, len: 30, h: 1.5 }, { frac: 0.7, len: 26, h: 1.2 }, { frac: 0.9, len: 34, h: 0.9, double: true }],
-    ramps: [{ frac: 0.2, len: 10, h: 2.1 }],
+    hills: [{ at: [22, 10], len: 30, h: 1.5 }, { at: [-28, -48], len: 26, h: 1.2 }, { at: [-44, -2], len: 34, h: 0.9, double: true }],
+    ramps: [{ at: [24, 44], len: 10, h: 2.1 }],
     hillMaterial: rubberMat,
     rampMaterial: slideMat,
     barrier: { colors: ['#e53935', '#fdd835', '#1e88e5', '#43a047'], thick: 0.7, round: true, roughness: 0.5 },
@@ -93,23 +92,11 @@ function build(B) {
   const zones = [];
   const sand = surfaceTex('sand', [1, 2]);
   // areneros fijos (colocados con el visor de circuitos)
-  for (const at of [
-    [2, -36],
-    [-8, -43],
-    [-24, -44],
-    [-37, -38],
-    [-37, -22],
-    [-25, -15],
-    [-14, -8],
-    [-13, 5],
-    [-28, 14],
-    [-46, 8],
-    [-60, -6],
-    [-52, 1]]) {
+  for (const at of [[-10, 8], [-14, -5], [-5, -17], [-57, -24], [-51, -11], [-43, 1]]) {
     zones.push(trackPatch(B, circuit, at, 20, 'slide', { ...sand, color: '#ffffff', opacity: 1, roughness: 1, metalness: 0, normalScale: 1.2, inset: 0.1, surface: 'sand' }));
   }
-  // turbos fijos (colocados con el visor de circuitos)
-  for (const at of [[60, -41], [-62, 38]]) zones.push(trackPatch(B, circuit, at, 5, 'boost', { map: chevronTexture(), emissive: '#ffffff', opacity: 0.95 }));
+  // turbos a la entrada de las rectas (CIR-32)
+  zones.push(...autoBoosts(B, circuit, 2, zones.map((z) => (z.from !== undefined ? [z.from, z.to] : [z.idx - 3, z.idx + 3]))));
 
   // ---------- Arenero grande con cubo y pala ----------
   {
