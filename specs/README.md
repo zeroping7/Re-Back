@@ -15,11 +15,12 @@ Todo requisito se valora con una pregunta: *¿esto acerca el juego a cómo se si
 
 1. **Petición** del usuario (desde el móvil, en el chat).
 2. **Spec primero**: se añade o modifica el requisito en el documento que toque, con su ID, descripción y
-   criterios de aceptación. Se apunta la petición en [`historial.md`](historial.md).
+   criterios de aceptación.
 3. **Implementación** pequeña y enfocada que cumpla la spec.
-4. **Verificación** contra los criterios de aceptación: `node tests/racesim.mjs`, capturas en Chrome headless
+4. **Verificación** contra los criterios de aceptación: `npm run check`, capturas en Chrome headless
    (`tests/ui.mjs`, `tests/race.mjs`, `tests/star.mjs`, `tests/spots.mjs`, `tests/garage.mjs`, `tests/damage.mjs`, `tests/gamepad.mjs`) y CI en verde.
-5. **Cierre**: se marca el estado del requisito, se actualiza [`../PROGRESO.md`](../PROGRESO.md) y se publica
+5. **Cierre**: se marca el estado del requisito, se añade una línea a [`../CHANGELOG.md`](../CHANGELOG.md),
+   se actualiza [`../PROGRESO.md`](../PROGRESO.md) solo si cambia el estado o lo pendiente, y se publica
    (cada push a `main` genera web + APK).
 
 ## Estados

@@ -6,20 +6,23 @@ logotipos, música, sonidos, texturas ni modelos de Re-Volt, y no mencionarlo de
 
 ## Spec Driven Development (obligatorio)
 
-1. Lee `specs/README.md` y la spec del área que vayas a tocar.
-2. Antes de programar: añade/actualiza el requisito (ID, descripción, criterio de aceptación, estado 🚧)
-   y apunta la petición en `specs/historial.md`.
+Al empezar un chat lee solo `PROGRESO.md` (corto) y `specs/README.md`. **No leas `CHANGELOG.md` ni `specs/historial.md`**
+(búscalos con `grep` si hace falta). En archivos grandes, busca con `grep -n` y lee solo el trozo que vas a tocar.
+
+1. Lee la spec del área que vayas a tocar.
+2. Antes de programar: añade/actualiza el requisito (ID, descripción, criterio de aceptación, estado 🚧).
 3. Implementa cambios pequeños que cumplan la spec.
-4. Verifica: `node tests/racesim.mjs <circuito> 3 2` (todos terminan) y capturas con `tests/*.mjs`.
-5. Marca ✅ en la spec, actualiza `PROGRESO.md`, haz commit y push a `main` (CI publica web + APK).
+4. Verifica: `npm run check` (una línea por prueba; `-- --full` añade El volcán y sentidos al revés) y capturas con `tests/*.mjs` si cambia algo visual.
+5. Marca ✅ en la spec, añade **una línea** arriba en `CHANGELOG.md`, toca `PROGRESO.md` solo si cambia el estado o lo pendiente,
+   haz commit y push a `main` (CI publica web + APK). Agrupa varios cambios en un push; commits solo de documentos con `[skip ci]`.
 
 ## Sobre el usuario
 
 - Trabaja **solo desde el móvil**: Claude escribe todo el código, lo sube y le dice qué probar.
 - Respuestas **breves y en español**.
 - **Cada vez que publiques una versión nueva, dile siempre el número de versión** (`v1.0.N`, el mismo que sale en la pantalla de inicio y en el APK)
-  junto con los links de la web, del APK **y el enlace secreto de pruebas con dinero infinito (PLA-10; la clave está en el doc `claude/enlace-pruebas.md` del Proyecto, nunca la escribas en el repo)**. `N` = número de ejecución del workflow *Build*: tras el push, `gh run list -R zeroping7/re-back -L 1 --json number,headSha`
-  (comprueba que `headSha` es tu commit). La compilación tarda ~2 min; avísale de que hasta entonces verá la versión anterior.
+  junto con los links de la web, del APK **y el enlace secreto de pruebas con dinero infinito (PLA-10; la clave está en el doc `claude/enlace-pruebas.md` del Proyecto, nunca la escribas en el repo)**. Tras el push ejecuta `sh tools/version.sh`: espera al *Build* de tu commit (~2 min) y saca la versión y los enlaces
+  (cambia `<clave…>` por la clave del doc). Si falla, te da el comando para ver el error.
 
 ## ⚠ Economía: revísala al añadir coches, circuitos, copas o modos
 

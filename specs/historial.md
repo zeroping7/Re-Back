@@ -1,6 +1,7 @@
 # Historial de peticiones y decisiones
 
-Todo lo que el usuario ha pedido, en orden, y lo que se decidió. Las specs reflejan el estado actual.
+**Archivado (dic 2026): ya no se actualiza.** Las peticiones nuevas van en una línea de `../CHANGELOG.md`.
+Todo lo que el usuario pidió hasta entonces, en orden, y lo que se decidió. Las specs reflejan el estado actual.
 
 | # | Petición del usuario | Decisión / resultado |
 |---|---|---|
