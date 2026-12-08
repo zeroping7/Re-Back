@@ -21,8 +21,9 @@ export default {
 function build(B) {
   const { floorMat, groundUV } = driftHall(B, R, { night: true });
   const circuit = buildCircuit(B, {
-    points: [[-64, 44], [-24, 46], [16, 42], [44, 44], [70, 36], [86, 12], [82, -14], [64, -34], [38, -44], [10, -42], [-18, -44], [-46, -40], [-62, -28], [-58, -12], [-40, -8], [-16, -14], [10, -12], [30, -4], [40, 6], [34, 18], [18, 20], [-4, 16], [-22, 22], [-42, 18], [-60, 20], [-72, 30], [-74, 40]].map(k2),
-    start: k2([-44, 45]),
+    // DRI-10: óvalo con carrusel enorme (≈200° a radio constante), chicane en la diagonal y curva cerrada al oeste
+    points: [[-60, 58], [-32, 61], [-9, 52], [15, 58], [32, 55], [67, 50], [85, 29], [91, -1], [81, -30], [60, -48], [36, -47], [18, -40], [3, -31], [-12, -37], [-26, -19], [-43, -11], [-65, -8], [-80, 8], [-82, 33], [-76, 52]].map(k2),
+    start: k2([-43, 59]),
     width: 6.6,
     limits: [R.x - 2, R.z - 2],
     hillMaterial: floorMat, groundUV,

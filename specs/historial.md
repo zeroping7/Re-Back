@@ -121,3 +121,4 @@ Todo lo que el usuario ha pedido, en orden, y lo que se decidió. Las specs refl
 | 106 | Agarre delantero de fábrica a 1.2 | FIS-48 ✅ |
 | 107 | Rediseñar el circuito del supermercado (como diseñador de circuitos) | CIR-31 ✅ |
 | 108 | Rediseñar el resto de circuitos (menos salón y Obstáculos) y turbos siempre a la entrada de recta, lejos de curvas en los dos sentidos | CIR-32 ✅ |
+| 109 | Los dos circuitos de drift se parecen: El garaje con trazado tipo óvalo con carrusel | DRI-10 ✅ |

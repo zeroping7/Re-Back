@@ -37,6 +37,7 @@ Stack: Three.js (low-poly) + Rapier (físicas) + Vite, empaquetado con Capacitor
 Serpentina por 4 pasillos entre 3 estanterías (cajas → eslalon → salto → neveras) y vuelta por el lateral. Vuelta ≈52 s (antes ≈41 s).
 ### Resto de circuitos rediseñados ✅ (CIR-32)
 Jardín, Museo, Muelle, Parque, La cocina encerada y El garaje con trazado nuevo; turbos automáticos a la entrada de recta en todos los de Carrera (también el salón) y en los dos sentidos.
+El garaje (Drift) rehecho como óvalo con carrusel para que no se parezca a La cocina (DRI-10).
 Pendiente: reconstruir y republicar el visor de circuitos; calibrar medallas de Drift con pruebas reales.
 
 ### Aceite y bola de agua en cuestas ✅ (OBJ-21, OBJ-22)
