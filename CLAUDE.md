@@ -33,7 +33,10 @@ todos los de Carrera en 4–5 h. Las carreras online darán monedas (ECO-15) cua
 
 ## Notas técnicas rápidas
 
-- `npm run build`; servir `dist/` con `npx vite preview --port 4173` para las pruebas en Chrome headless.
+- `npm run build`; servir `dist/` con `npx vite preview --port 4173` para las pruebas en Chrome headless (URL `http://localhost:4173/`, sin `/Re-Back/`).
+- Código repartido para leer menos: modelos de coche en `src/carModel.js` (montaje) + `src/model/` (estilos, geometría, pintura, ruedas, daños,
+  piezas por tipo en `extras.js`); `Race` en `src/race.js` + métodos en `src/race/` (`camera.js`, `surfaces.js`, `modes.js`, mezclados con
+  `Object.assign(Race.prototype, …)`); garaje del menú en `src/ui/garage.js` (estado `G.sel`/`G.disc`).
 - Los circuitos se diseñan en unidades pequeñas y se amplían ×2 (ver `specs/02-fisicas.md`).
 - Si cambian los valores por defecto del panel ⚙ (`src/tuning.js`), sube la clave de guardado.
 - Disciplinas (Carrera / Drift / Obstáculos): `specs/11-disciplinas.md`, `src/disciplines.js`, obstáculos en `src/tracks/crawlkit.js`.
