@@ -230,6 +230,12 @@ export const MAX_LEVEL = 3;
 // FIS-50: rivales de Carrera con neumáticos mejorados según la dificultad (Difícil y Experto = todo al tope, como el jugador)
 export const aiTireLevel = (diff) => (diff >= 1 ? 3 : diff >= 0.9 ? 2 : 1);
 
+// FIS-51: cuánto multiplica cada coche la base de agarre (con mejoras y su carácter); la pausa enseña base × esto
+export function gripFactor(def, up = {}) {
+  const k = def.mods.grip * (1 + 0.05 * (up.ruedas || 0)), f = def.feel || {};
+  return { gripFront: k * (f.gf ?? 1), gripRear: k * (f.gr ?? 1) };
+}
+
 export function carTuning(base, def, skill = 1, up = {}) {
   const m = def.mods, L = (k) => up[k] || 0;
   return {

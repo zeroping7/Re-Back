@@ -6,7 +6,7 @@ import { Race, FIXED, fmtTime, getBest } from './race.js';
 import { TRACKS, trackById, trackFromKey, VARIANTS, variantUnlocked, tracksFor, trackUnlocked, trackNeeds } from './tracks/index.js';
 import { DISCS, discById, discUnlocked, carAllowed, MODES, MEDALS, medalLevel, fmtPts } from './disciplines.js';
 import { ARENA, battleTime } from './battle.js';
-import { CARS, carById, carUnlocked, packOpen } from './cars.js';
+import { CARS, carById, carUnlocked, packOpen, gripFactor } from './cars.js';
 import { prewarmReal } from './carModel.js';
 import { carStats } from './carstats.js';
 import {
@@ -460,7 +460,7 @@ async function init() {
     for (const d of DRIFT_DEFS) {
       if (d.g !== g) { g = d.g; const h = document.createElement('h3'); h.textContent = g; box.append(h); }
       const row = document.createElement('div'); row.className = 'dt-row';
-      const lab = document.createElement('span'); lab.textContent = d.label;
+      const lab = document.createElement('span'); lab.textContent = d.label + (race && ['gripFront', 'gripRear'].includes(d.key) ? ' (real, tu coche)' : '');
       const inp = document.createElement('input'); inp.type = 'range'; inp.min = d.min; inp.max = d.max; inp.step = d.step; inp.value = driftVals[d.key];
       const out = document.createElement('output');
       const show = () => { out.textContent = +(+inp.value).toFixed(3); row.classList.toggle('chg', +inp.value !== d.def); };
@@ -483,10 +483,11 @@ async function init() {
     const box = $('gt-list'); box.innerHTML = '';
     for (const d of TUNING_DEFS.filter((x) => GT_KEYS.includes(x.key))) {
       const row = document.createElement('div'); row.className = 'dt-row';
-      const lab = document.createElement('span'); lab.textContent = d.label;
+      const lab = document.createElement('span'); lab.textContent = d.label + (race && ['gripFront', 'gripRear'].includes(d.key) ? ' (real, tu coche)' : '');
       const inp = document.createElement('input'); inp.type = 'range'; const raw = ['gripFront', 'gripRear', 'sideFront', 'sideRear'].includes(d.key); inp.min = raw ? 0.1 : d.min; inp.max = d.max; inp.step = raw ? 0.05 : d.step; inp.value = tuning[d.key];
       const out = document.createElement('output');
-      const show = () => { out.textContent = (+inp.value).toFixed(2); row.classList.toggle('chg', +inp.value !== d.def); };
+      const gk = race ? gripFactor(race.player.def, race.carUpgrades)[d.key] : undefined; // FIS-51: agarre real de tu coche
+      const show = () => { out.textContent = (+inp.value * (gk ?? 1)).toFixed(2); row.classList.toggle('chg', +inp.value !== d.def); };
       show();
       inp.addEventListener('input', () => { tuning[d.key] = +inp.value; show(); saveGrip(); if (race) race.applyTuning(tuning); });
       row.append(lab, inp, out); box.append(row);
