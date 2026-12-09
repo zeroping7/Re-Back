@@ -4,6 +4,7 @@ Registro de cambios (antes estaba en PROGRESO.md). **No hace falta leerlo al emp
 consúltalo solo con `grep` si necesitas el detalle de algo antiguo. Añade **una línea arriba** por cambio:
 `- D-mmm-AAAA: resumen corto (IDs)`.
 
+- 9-dic-2026: **menos tokens al trabajar con Claude**: PROGRESO.md corto + este CHANGELOG, `historial.md` archivado, `npm run check` (salida de una línea por prueba), `tools/version.sh` (versión y enlaces tras el push) y `carModel.js`, `race.js` y `main.js` divididos en `src/model/`, `src/race/` y `src/ui/garage.js` (sin cambios de juego).
 - 8-dic-2026: **pack «Calle» completo** (PAK-01..03, COC-35, AUD-17): se abre con la Copa Plata y regala la Brisa; Brío 5.500, Viento 7.500, Siroco 9.000, Cierzo 11.000 (pide Oro); **Copa Calle** contra coches del pack (premio 3.000); coches un 8 % más grandes; motor de gasolina propio; arreglado el tirón al elegir un coche realista la primera vez; fotos de coches y circuitos rehechas.
 - 8-dic-2026: pack «Calle»: quinto coche, **Siroco**, berlina de rally 4x4 de 4 puertas con aletas anchas, toma en el capó y alerón (COC-34, `src/realcars/siroco.js`). Como los otros cuatro: precio y desbloqueo pendientes, solo con el enlace de pruebas (Garaje › Carrera).
 - 8-dic-2026: pack «Calle»: cuarto coche, **Brisa**, compacto de 3 puertas de formas redondeadas (COC-33, `src/realcars/brisa.js`). Igual que los otros tres: precio y desbloqueo pendientes, solo con el enlace de pruebas (Garaje › Carrera).
